@@ -75,8 +75,8 @@ export default function LandingPage() {
                 Emergency Intelligence Platform
               </div>
 
-              <h1 className="text-[40px] sm:text-5xl lg:text-[62px] xl:text-[68px] font-semibold tracking-[-0.038em] leading-[1.02] text-[#0B1220]">
-                From chaos to clarity.
+              <h1 className="text-[40px] sm:text-5xl lg:text-[60px] xl:text-[66px] font-semibold tracking-[-0.038em] leading-[1.02] text-[#0B1220]">
+                From Chaos to Coordinated Action.
               </h1>
 
               <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-lg">
