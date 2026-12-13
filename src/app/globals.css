@@ -170,9 +170,69 @@ body {
   }
 }
 
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes eye-blink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes wave-arm {
+  0%, 65%, 100% {
+    transform: rotate(0deg);
+  }
+  72% {
+    transform: rotate(-18deg);
+  }
+  78% {
+    transform: rotate(10deg);
+  }
+  84% {
+    transform: rotate(-14deg);
+  }
+  90% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes orbit-dot {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
 .animate-radar-sweep {
   transform-origin: center;
   animation: radar-sweep 11s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3.8s ease-in-out infinite;
+}
+
+.animate-eye-blink {
+  transform-origin: center;
+  animation: eye-blink 5.5s ease-in-out infinite;
+}
+
+.animate-wave-arm {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: wave-arm 6.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -183,6 +243,9 @@ body {
   .animate-dash-flow,
   .animate-fade-up,
   .animate-radar-sweep,
+  .animate-float-gentle,
+  .animate-eye-blink,
+  .animate-wave-arm,
   .skeleton {
     animation: none !important;
   }

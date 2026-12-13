@@ -13,35 +13,35 @@ interface SignalMarker {
 
 const SIGNALS: SignalMarker[] = [
   {
+    id: "sig-del",
+    label: "Delhi · Fusion",
+    sub: "2 linked reports",
+    x: 274,
+    y: 162,
+    color: "#8BB8E8",
+  },
+  {
     id: "sig-mum",
-    label: "112 · Fire Alert",
-    sub: "Simulated signal",
-    x: 288,
-    y: 196,
+    label: "Mumbai · 112",
+    sub: "Simulated alert",
+    x: 256,
+    y: 222,
     color: "#E34444",
   },
   {
     id: "sig-blr",
-    label: "Medical Triage",
-    sub: "Simulated signal",
-    x: 316,
-    y: 256,
+    label: "Bengaluru · Med",
+    sub: "Simulated alert",
+    x: 276,
+    y: 264,
     color: "#E34444",
   },
   {
-    id: "sig-del",
-    label: "Incident Fusion",
-    sub: "2 linked reports",
-    x: 310,
-    y: 146,
-    color: "#8BB8E8",
-  },
-  {
-    id: "sig-hyd",
-    label: "Voice Stream",
+    id: "sig-kol",
+    label: "Kolkata · Relay",
     sub: "Hindi & English",
-    x: 222,
-    y: 162,
+    x: 320,
+    y: 204,
     color: "#8BB8E8",
   },
 ];
@@ -58,17 +58,22 @@ export function HeroGlobe() {
   };
 
   const handleMouseLeave = () => setOffset({ x: 0, y: 0 });
+  const active = SIGNALS.find((s) => s.id === activeId) ?? SIGNALS[0];
 
   return (
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[540px] mx-auto select-none"
+      className="relative w-full max-w-[560px] mx-auto select-none"
     >
-      {/* Subtle ambient glow behind globe */}
+      {/* Cinematic atmospheric lighting halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-8 rounded-full bg-[#8BB8E8]/10 blur-3xl"
+        className="pointer-events-none absolute -inset-6 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 46% 42%, rgba(96,165,250,0.22) 0%, rgba(14,34,68,0.08) 46%, rgba(12,22,39,0) 72%)",
+        }}
       />
 
       <div
@@ -81,29 +86,85 @@ export function HeroGlobe() {
           viewBox="0 0 560 440"
           className="w-full h-auto block"
           role="img"
-          aria-label="Animated emergency intelligence globe showing simulated global and regional emergency signals connected by dashed orbital paths."
+          aria-label="Glowing 3D Earth visualization centered on India with illuminated boundaries, orbital paths, and simulated emergency signals."
         >
           <defs>
-            <radialGradient id="globeSphere" cx="38%" cy="32%" r="65%">
-              <stop offset="0%" stopColor="#1D3354" />
-              <stop offset="55%" stopColor="#101E34" />
-              <stop offset="100%" stopColor="#09111F" />
+            {/* Deep realistic ocean shading */}
+            <radialGradient id="earthOcean3D" cx="34%" cy="30%" r="68%">
+              <stop offset="0%" stopColor="#1E4A84" />
+              <stop offset="38%" stopColor="#102A52" />
+              <stop offset="76%" stopColor="#091831" />
+              <stop offset="100%" stopColor="#050C1A" />
             </radialGradient>
-            <clipPath id="globeClip">
-              <circle cx="280" cy="218" r="152" />
+
+            {/* Atmospheric Fresnel rim */}
+            <radialGradient id="earthAtmo" cx="50%" cy="50%" r="52%">
+              <stop offset="78%" stopColor="#60A5FA" stopOpacity="0" />
+              <stop offset="90%" stopColor="#60A5FA" stopOpacity="0.22" />
+              <stop offset="97%" stopColor="#93C5FD" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#BFDBFE" stopOpacity="0" />
+            </radialGradient>
+
+            {/* Top-left solar specular reflection */}
+            <radialGradient id="earthSpec" cx="28%" cy="22%" r="48%">
+              <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.24" />
+              <stop offset="45%" stopColor="#60A5FA" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#0C1627" stopOpacity="0" />
+            </radialGradient>
+
+            {/* Lower-right terminator shadow */}
+            <radialGradient id="earthShadow" cx="78%" cy="74%" r="62%">
+              <stop offset="0%" stopColor="#020612" stopOpacity="0.72" />
+              <stop offset="55%" stopColor="#020612" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#020612" stopOpacity="0" />
+            </radialGradient>
+
+            {/* Subtle illuminated landmass gradient */}
+            <linearGradient id="indiaGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.58" />
+              <stop offset="55%" stopColor="#1D4ED8" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#0E3A6E" stopOpacity="0.52" />
+            </linearGradient>
+
+            <clipPath id="earthClip">
+              <circle cx="280" cy="218" r="154" />
             </clipPath>
           </defs>
 
-          {/* Outer animated orbital rings */}
+          {/* Distant starfield accents */}
+          {[
+            [42, 46, 1.2],
+            [96, 82, 0.9],
+            [492, 54, 1.1],
+            [522, 134, 0.8],
+            [56, 336, 1.0],
+            [498, 344, 1.2],
+            [442, 382, 0.9],
+            [132, 392, 0.8],
+          ].map(([cx, cy, r], i) => (
+            <circle
+              key={i}
+              cx={cx}
+              cy={cy}
+              r={r}
+              fill="#CBD5E1"
+              opacity={0.45}
+            />
+          ))}
+
+          {/* Outer atmospheric halo */}
+          <circle cx="280" cy="218" r="172" fill="url(#earthAtmo)" />
+
+          {/* Animated Orbital Paths */}
           <ellipse
             cx="280"
             cy="218"
-            rx="212"
-            ry="82"
-            transform="rotate(-18 280 218)"
+            rx="218"
+            ry="76"
+            transform="rotate(-19 280 218)"
             fill="none"
             stroke="#8BB8E8"
-            strokeOpacity="0.22"
+            strokeOpacity="0.28"
             strokeWidth="1"
             strokeDasharray="4 6"
             className="animate-dash-flow"
@@ -111,110 +172,149 @@ export function HeroGlobe() {
           <ellipse
             cx="280"
             cy="218"
-            rx="196"
-            ry="118"
+            rx="200"
+            ry="114"
             transform="rotate(24 280 218)"
             fill="none"
             stroke="#E34444"
-            strokeOpacity="0.18"
+            strokeOpacity="0.22"
             strokeWidth="1"
             strokeDasharray="3 8"
             className="animate-dash-flow"
           />
 
-          {/* Main Globe Sphere */}
+          {/* 3D Ocean Sphere */}
           <circle
             cx="280"
             cy="218"
-            r="152"
-            fill="url(#globeSphere)"
-            stroke="#2B446B"
+            r="154"
+            fill="url(#earthOcean3D)"
+            stroke="#60A5FA"
+            strokeOpacity="0.32"
             strokeWidth="1.2"
           />
 
-          {/* Clipped Grid + Recognizable Continent Silhouettes */}
-          <g clipPath="url(#globeClip)">
-            {/* Latitude parallels */}
-            {[-95, -48, 0, 48, 95].map((dy) => (
-              <ellipse
-                key={dy}
-                cx="280"
-                cy={218 + dy}
-                rx={Math.sqrt(Math.max(10, 152 * 152 - dy * dy))}
-                ry={Math.max(8, Math.sqrt(Math.max(10, 152 * 152 - dy * dy)) * 0.22)}
-                fill="none"
-                stroke="#8BB8E8"
-                strokeOpacity="0.14"
-                strokeWidth="0.9"
-              />
-            ))}
-            {/* Longitude meridians */}
-            {[42, 88, 126].map((rx) => (
+          {/* Clipped Continents, Illuminated India, and Lat/Lng Grid */}
+          <g clipPath="url(#earthClip)">
+            {/* Subtle curved latitude / longitude grid */}
+            {[-100, -52, 0, 52, 100].map((dy) => {
+              const rx = Math.sqrt(Math.max(10, 154 * 154 - dy * dy));
+              return (
+                <ellipse
+                  key={dy}
+                  cx="280"
+                  cy={218 + dy}
+                  rx={rx}
+                  ry={Math.max(8, rx * 0.24)}
+                  fill="none"
+                  stroke="#93C5FD"
+                  strokeOpacity="0.12"
+                  strokeWidth="0.8"
+                />
+              );
+            })}
+            {[46, 94, 132].map((rx) => (
               <ellipse
                 key={rx}
                 cx="280"
                 cy="218"
                 rx={rx}
-                ry="152"
+                ry="154"
                 fill="none"
-                stroke="#8BB8E8"
-                strokeOpacity="0.14"
-                strokeWidth="0.9"
+                stroke="#93C5FD"
+                strokeOpacity="0.12"
+                strokeWidth="0.8"
               />
             ))}
-            <line
-              x1="280"
-              y1="66"
-              x2="280"
-              y2="370"
-              stroke="#8BB8E8"
-              strokeOpacity="0.14"
-              strokeWidth="0.9"
-            />
 
-            {/* Simplified stylized Europe / Africa / Asia / India silhouettes */}
+            {/* Surrounding Eurasian / Middle East / Africa coastlines */}
             <path
-              d="M158 148 L184 128 L228 118 L248 134 L224 156 L196 164 L166 166 Z"
-              fill="#1E3557"
-              stroke="#8BB8E8"
-              strokeOpacity="0.22"
-              strokeWidth="0.8"
-            />
-            <path
-              d="M172 182 L212 178 L234 202 L226 248 L210 296 L186 286 L172 246 L158 214 Z"
-              fill="#1E3557"
-              stroke="#8BB8E8"
-              strokeOpacity="0.22"
-              strokeWidth="0.8"
-            />
-            <path
-              d="M244 114 L318 96 L384 112 L408 146 L392 178 L354 186 L332 214 L306 254 L288 212 L272 184 L244 166 Z"
-              fill="#233E66"
-              stroke="#8BB8E8"
+              d="M126 164 L162 146 L210 132 L248 142 L262 158 L244 184 L212 192 L182 224 L168 274 L148 258 L126 218 Z"
+              fill="#152B4A"
+              stroke="#60A5FA"
               strokeOpacity="0.28"
               strokeWidth="0.9"
             />
-            {/* Highlighted South Asia / India landmass */}
             <path
-              d="M286 154 L322 146 L334 176 L316 232 L298 242 L286 204 Z"
-              fill="#2C4E7D"
-              stroke="#8BB8E8"
-              strokeOpacity="0.45"
-              strokeWidth="1"
+              d="M192 92 L268 78 L342 86 L402 114 L424 152 L396 184 L360 198 L338 188 L322 158 L280 144 L236 142 L206 126 Z"
+              fill="#173156"
+              stroke="#60A5FA"
+              strokeOpacity="0.32"
+              strokeWidth="0.9"
             />
-            {/* Australia edge */}
+            {/* Southeast Asia & islands */}
             <path
-              d="M366 268 L412 258 L428 286 L404 316 L364 302 Z"
-              fill="#1E3557"
-              stroke="#8BB8E8"
-              strokeOpacity="0.2"
-              strokeWidth="0.8"
+              d="M332 194 L362 184 L388 212 L380 248 L360 258 L346 234 Z"
+              fill="#162F52"
+              stroke="#60A5FA"
+              strokeOpacity="0.26"
+              strokeWidth="0.85"
             />
+            {/* Indian Ocean / Sri Lanka */}
+            <ellipse
+              cx="287"
+              cy="286"
+              rx="4.5"
+              ry="7"
+              fill="#2B5EA4"
+              stroke="#93C5FD"
+              strokeOpacity="0.65"
+              strokeWidth="0.9"
+            />
+
+            {/* Illuminated INDIA Subcontinent (centered hero focal point) */}
+            <path
+              d="M262 136 L284 134 L298 146 L296 164 L318 176 L336 174 L344 188 L328 202 L316 206 L300 232 L286 266 L276 276 L266 254 L256 226 L244 202 L248 182 L256 166 L252 148 Z"
+              fill="url(#indiaGlow)"
+              stroke="#93C5FD"
+              strokeOpacity="0.9"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+
+            {/* Subtle internal illuminated India grid/corridor lines */}
+            <path
+              d="M274 162 L256 222 L276 264 M274 162 L320 204 L276 264 M256 222 L320 204"
+              fill="none"
+              stroke="#BFDBFE"
+              strokeOpacity="0.35"
+              strokeWidth="0.9"
+            />
+
+            {/* Specular highlight & realistic dark terminator */}
+            <circle cx="280" cy="218" r="154" fill="url(#earthSpec)" />
+            <circle cx="280" cy="218" r="154" fill="url(#earthShadow)" />
           </g>
 
-          {/* Dashed arc connections between signals */}
+          {/* Subtle glowing Earth horizon crescent on top-left limb */}
           <path
-            d="M 222 162 Q 262 114 310 146"
+            d="M 152 138 A 154 154 0 0 1 356 84"
+            fill="none"
+            stroke="#BFDBFE"
+            strokeOpacity="0.6"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+
+          {/* Animated dashed great-circle connections between signals */}
+          <path
+            d="M 274 162 Q 248 188 256 222"
+            fill="none"
+            stroke="#E34444"
+            strokeWidth="1.6"
+            strokeDasharray="4 4"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M 256 222 Q 262 248 276 264"
+            fill="none"
+            stroke="#E34444"
+            strokeWidth="1.6"
+            strokeDasharray="4 4"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M 274 162 Q 302 174 320 204"
             fill="none"
             stroke="#8BB8E8"
             strokeWidth="1.5"
@@ -222,34 +322,17 @@ export function HeroGlobe() {
             className="animate-dash-flow"
           />
           <path
-            d="M 310 146 Q 272 170 288 196"
-            fill="none"
-            stroke="#E34444"
-            strokeWidth="1.5"
-            strokeDasharray="4 5"
-            className="animate-dash-flow"
-          />
-          <path
-            d="M 288 196 Q 324 222 316 256"
-            fill="none"
-            stroke="#E34444"
-            strokeWidth="1.5"
-            strokeDasharray="4 5"
-            className="animate-dash-flow"
-          />
-          <path
-            d="M 222 162 Q 252 230 316 256"
+            d="M 320 204 Q 304 242 276 264"
             fill="none"
             stroke="#8BB8E8"
-            strokeWidth="1.1"
-            strokeOpacity="0.55"
+            strokeWidth="1.3"
             strokeDasharray="4 6"
             className="animate-dash-flow"
           />
 
-          {/* Pulsating Signal Markers */}
+          {/* Pulsating India Emergency Signal Markers */}
           {SIGNALS.map((sig) => {
-            const isActive = activeId === sig.id;
+            const isActive = sig.id === activeId;
             return (
               <g
                 key={sig.id}
@@ -269,28 +352,29 @@ export function HeroGlobe() {
                 <circle
                   r={isActive ? 16 : 12}
                   fill={sig.color}
-                  opacity="0.22"
+                  opacity="0.28"
                   className="animate-pulse-ring"
                 />
                 <circle
-                  r="5.5"
+                  r={isActive ? 6 : 4.8}
                   fill={sig.color}
-                  stroke="#0C1627"
-                  strokeWidth="1.8"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.4"
                 />
               </g>
             );
           })}
 
-          {/* Floating Intelligence Callout Labels */}
-          <g transform="translate(344, 108)">
+          {/* Floating Intelligence Callouts */}
+          <g transform="translate(352, 108)">
             <rect
-              width="136"
-              height="42"
-              rx="7"
-              fill="#111F36"
-              fillOpacity="0.94"
-              stroke="#2C446B"
+              width="148"
+              height="44"
+              rx="8"
+              fill="#0E1D34"
+              fillOpacity="0.92"
+              stroke="#60A5FA"
+              strokeOpacity="0.38"
               strokeWidth="1"
             />
             <circle cx="14" cy="15" r="3.5" fill="#8BB8E8" />
@@ -304,22 +388,23 @@ export function HeroGlobe() {
             </text>
             <text
               x="14"
-              y="32"
+              y="33"
               fill="#8BB8E8"
               style={{ fontSize: "9px", fontFamily: "monospace" }}
             >
-              2 linked · simulated
+              India · 2 linked signals
             </text>
           </g>
 
-          <g transform="translate(46, 126)">
+          <g transform="translate(42, 134)">
             <rect
-              width="134"
-              height="42"
-              rx="7"
-              fill="#111F36"
-              fillOpacity="0.94"
-              stroke="#2C446B"
+              width="146"
+              height="44"
+              rx="8"
+              fill="#0E1D34"
+              fillOpacity="0.92"
+              stroke="#E34444"
+              strokeOpacity="0.42"
               strokeWidth="1"
             />
             <circle cx="14" cy="15" r="3.5" fill="#E34444" />
@@ -329,26 +414,27 @@ export function HeroGlobe() {
               fill="#FFFFFF"
               style={{ fontSize: "10.5px", fontWeight: 600 }}
             >
-              Active Signal
+              {active.label}
             </text>
             <text
               x="14"
-              y="32"
-              fill="#94A3B8"
+              y="33"
+              fill="#CBD5E1"
               style={{ fontSize: "9px", fontFamily: "monospace" }}
             >
-              Triage · 112 ready
+              {active.sub}
             </text>
           </g>
 
-          <g transform="translate(338, 266)">
+          <g transform="translate(342, 274)">
             <rect
-              width="146"
-              height="42"
-              rx="7"
-              fill="#111F36"
-              fillOpacity="0.94"
-              stroke="#2C446B"
+              width="156"
+              height="44"
+              rx="8"
+              fill="#0E1D34"
+              fillOpacity="0.92"
+              stroke="#F59E0B"
+              strokeOpacity="0.42"
               strokeWidth="1"
             />
             <circle cx="14" cy="15" r="3.5" fill="#F59E0B" />
@@ -362,7 +448,7 @@ export function HeroGlobe() {
             </text>
             <text
               x="14"
-              y="32"
+              y="33"
               fill="#94A3B8"
               style={{ fontSize: "9px", fontFamily: "monospace" }}
             >
@@ -375,7 +461,7 @@ export function HeroGlobe() {
       {/* Clear simulated signal caption */}
       <div className="mt-1 flex items-center justify-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.12em] text-slate-400">
         <span className="h-1.5 w-1.5 rounded-full bg-[#E34444] animate-pulse" />
-        <span>Simulated signals · Interactive globe preview</span>
+        <span>Simulated signals · Centered on India</span>
       </div>
     </div>
   );

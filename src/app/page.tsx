@@ -12,6 +12,7 @@ import {
 import { SahaayLogo } from "@/components/SahaayLogo";
 import { HeroGlobe } from "@/components/HeroGlobe";
 import { LandingPreview } from "@/components/LandingPreview";
+import { SahaayRobot } from "@/components/SahaayRobot";
 import { VERIFIED_RESOURCES } from "@/lib/resources";
 
 export default function LandingPage() {
@@ -463,6 +464,9 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* Animated Sahaay AI Navigation Assistant Robot */}
+      <SahaayRobot />
     </div>
   );
 }
