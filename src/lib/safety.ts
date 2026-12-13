@@ -11,10 +11,10 @@ const URGENCY_RANK: Record<UrgencyLevel, number> = {
 };
 
 const CRITICAL_LIFE_SAFETY_RE =
-  /(unconscious|not breathing|stopped breathing|cardiac|chest pain|chest pressure|heart attack|severe bleeding|heavy bleeding|trapped|gas leak|lpg leak|fire spreading|open flames|seizure|stroke|drowning|electrocution)/i;
+  /(unconscious|not breathing|stopped breathing|cardiac|chest pain|chest pressure|heart attack|severe bleeding|heavy bleeding|trapped|gas leak|lpg leak|fire spreading|open flames|seizure|stroke|drowning|electrocution|बेहोश|सांस नहीं|सीने में दर्द|हार्ट अटैक|गैस लीक|फंस|आग फैल|खून बह रहा)/i;
 
 const HIGH_SAFETY_RE =
-  /(smoke|fire|flame|crash|collision|accident|injured|fracture|cannot move|bleeding|threat|assault|harass|violence)/i;
+  /(smoke|fire|flame|crash|collision|accident|injured|fracture|cannot move|bleeding|threat|assault|harass|violence|धुआं|धुआँ|आग|चिंगारी|दुर्घटना|एक्सीडेंट|घायल|चोट|खतरा)/i;
 
 export function filterVerifiedResourceIds(
   ids: string[],

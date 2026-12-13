@@ -95,7 +95,9 @@ test("safeLogError redacts API keys without throwing", () => {
 
 test("deterministic safety rules prevent downgrading life-safety urgency and strip hallucinated resources", () => {
   assert.equal(enforceUrgencyFloor("LOW", "Patient is unconscious and not breathing"), "CRITICAL");
+  assert.equal(enforceUrgencyFloor("LOW", "सीने में दर्द और बेहोश"), "CRITICAL");
   assert.equal(enforceUrgencyFloor("LOW", "Road crash with injured rider"), "HIGH");
+  assert.equal(enforceUrgencyFloor("LOW", "दुकान से काला धुआं निकल रहा है"), "HIGH");
   assert.equal(enforceUrgencyFloor("MODERATE", "Minor waterlogging on curb"), "MODERATE");
 
   const filtered = filterVerifiedResourceIds(["fake-999", "fire-101"], "CRITICAL");
