@@ -2,11 +2,18 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { analyzeEmergency } from "@/lib/gemini";
 import {
+  PayloadTooLargeError,
+  RateLimitError,
+  ValidationError,
+  toSafeErrorPayload,
+} from "@/lib/errors";
+import {
   MAX_MEDIA_BYTES,
   checkRateLimit,
   estimateBase64Bytes,
   getClientKey,
   isAllowedMediaMimeType,
+  isRequestBodyWithinLimit,
   safeLogError,
 } from "@/lib/security";
 
@@ -29,44 +36,43 @@ const RequestSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const clientKey = `analyze:${getClientKey(req.headers)}`;
-  const rate = checkRateLimit(clientKey, { limit: 20, windowMs: 60_000 });
-  if (!rate.allowed) {
-    return NextResponse.json(
-      { error: "Too many analysis requests. Please wait a minute or call 112 directly if urgent." },
-      { status: 429, headers: { "Retry-After": "60" } }
-    );
-  }
-
   try {
-    const json = await req.json();
+    const clientKey = `analyze:${getClientKey(req.headers)}`;
+    const rate = checkRateLimit(clientKey, { limit: 20, windowMs: 60_000 });
+    if (!rate.allowed) {
+      throw new RateLimitError(
+        "Too many analysis requests. Please wait a minute or call 112 directly if urgent."
+      );
+    }
+
+    if (!isRequestBodyWithinLimit(req.headers)) {
+      throw new PayloadTooLargeError(
+        "Report payload exceeds the 12 MB request limit."
+      );
+    }
+
+    const json = await req.json().catch(() => {
+      throw new ValidationError("Malformed JSON request body.");
+    });
     const parsed = RequestSchema.safeParse(json);
     if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Invalid report payload", details: parsed.error.flatten() },
-        { status: 400 }
-      );
+      throw new ValidationError("Invalid report payload.");
     }
 
     for (const part of parsed.data.mediaParts ?? []) {
       if (!isAllowedMediaMimeType(part.mimeType)) {
-        return NextResponse.json(
-          { error: `Unsupported media type: ${part.mimeType}` },
-          { status: 400 }
-        );
+        throw new ValidationError(`Unsupported media type: ${part.mimeType}`);
       }
       if (estimateBase64Bytes(part.data) > MAX_MEDIA_BYTES) {
-        return NextResponse.json(
-          { error: "Attached media file exceeds the 4 MB limit." },
-          { status: 400 }
+        throw new ValidationError(
+          "Attached media file exceeds the 4 MB limit."
         );
       }
     }
 
     if (!parsed.data.description.trim() && !(parsed.data.mediaParts?.length)) {
-      return NextResponse.json(
-        { error: "Please provide a description or attach at least one image or audio file." },
-        { status: 400 }
+      throw new ValidationError(
+        "Please provide a description or attach at least one image or audio file."
       );
     }
 
@@ -74,9 +80,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(result);
   } catch (err) {
     safeLogError("api.analyze", err);
-    return NextResponse.json(
-      { error: "Failed to analyze emergency report. Please call 112 directly if urgent." },
-      { status: 500 }
-    );
+    const safe = toSafeErrorPayload(err);
+    return NextResponse.json(safe.body, {
+      status: safe.status,
+      headers: safe.headers,
+    });
   }
 }

@@ -2,8 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { compareReportsForFusion } from "@/lib/gemini";
 import {
+  PayloadTooLargeError,
+  RateLimitError,
+  ValidationError,
+  toSafeErrorPayload,
+} from "@/lib/errors";
+import {
   checkRateLimit,
   getClientKey,
+  isRequestBodyWithinLimit,
   safeLogError,
 } from "@/lib/security";
 
@@ -27,31 +34,37 @@ const RequestSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const clientKey = `fusion:${getClientKey(req.headers)}`;
-  const rate = checkRateLimit(clientKey, { limit: 20, windowMs: 60_000 });
-  if (!rate.allowed) {
-    return NextResponse.json(
-      { error: "Too many fusion requests. Please wait a minute and retry." },
-      { status: 429, headers: { "Retry-After": "60" } }
-    );
-  }
-
   try {
-    const json = await req.json();
-    const parsed = RequestSchema.safeParse(json);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Select at least 2 valid reports to compare." },
-        { status: 400 }
+    const clientKey = `fusion:${getClientKey(req.headers)}`;
+    const rate = checkRateLimit(clientKey, { limit: 20, windowMs: 60_000 });
+    if (!rate.allowed) {
+      throw new RateLimitError(
+        "Too many fusion requests. Please wait a minute and retry."
       );
     }
+
+    if (!isRequestBodyWithinLimit(req.headers, 2 * 1024 * 1024)) {
+      throw new PayloadTooLargeError(
+        "Fusion payload exceeds the 2 MB request limit."
+      );
+    }
+
+    const json = await req.json().catch(() => {
+      throw new ValidationError("Malformed JSON request body.");
+    });
+    const parsed = RequestSchema.safeParse(json);
+    if (!parsed.success) {
+      throw new ValidationError("Select at least 2 valid reports to compare.");
+    }
+
     const result = await compareReportsForFusion(parsed.data.reports);
     return NextResponse.json(result);
   } catch (err) {
     safeLogError("api.fusion", err);
-    return NextResponse.json(
-      { error: "Incident Fusion comparison failed." },
-      { status: 500 }
-    );
+    const safe = toSafeErrorPayload(err);
+    return NextResponse.json(safe.body, {
+      status: safe.status,
+      headers: safe.headers,
+    });
   }
 }

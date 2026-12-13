@@ -119,3 +119,15 @@ export function safeHref(url: string): string {
   }
   return "#";
 }
+
+/** Rejects oversized request bodies using Content-Length before JSON parsing. */
+export function isRequestBodyWithinLimit(
+  headers: Headers,
+  maxBytes = 12 * 1024 * 1024
+): boolean {
+  const rawLen = headers.get("content-length");
+  if (!rawLen) return true;
+  const parsed = Number.parseInt(rawLen, 10);
+  if (!Number.isFinite(parsed) || parsed < 0) return true;
+  return parsed <= maxBytes;
+}
