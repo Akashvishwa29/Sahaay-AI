@@ -104,7 +104,7 @@ export function HeroIntelDiagram() {
         <svg
           viewBox="0 0 640 356"
           className="w-full h-auto block"
-          role="img"
+          role="group"
           aria-label="Interactive emergency intelligence radar connecting text, photo, screenshot, and voice signals into the Sahaay Gemini 3.5 Flash-Lite core."
         >
           <defs>
@@ -274,7 +274,8 @@ export function HeroIntelDiagram() {
                 className="cursor-pointer"
                 role="button"
                 tabIndex={0}
-                aria-label={`Inspect simulated ${node.label}`}
+                aria-label={`${node.label} ${node.time} IST`}
+                aria-pressed={isSelected}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
@@ -345,7 +346,7 @@ export function HeroIntelDiagram() {
             </p>
           </div>
         </div>
-        <span className="font-mono text-[9.5px] text-slate-500 shrink-0 hidden sm:inline">
+        <span className="font-mono text-[9.5px] text-slate-400 shrink-0 hidden sm:inline">
           Click nodes
         </span>
       </div>

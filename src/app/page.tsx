@@ -25,7 +25,7 @@ export default function LandingPage() {
       {/* Sticky Minimal Navigation */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" aria-label="Sahaay AI Home">
+          <Link href="/">
             <SahaayLogo size={28} />
           </Link>
 
@@ -123,7 +123,7 @@ export default function LandingPage() {
         {/* Interactive Product Preview */}
         <section id="preview" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20">
           <div className="max-w-2xl mb-8">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
               Product Preview
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
@@ -146,7 +146,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
                   Operational Workflow
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
@@ -198,7 +198,7 @@ export default function LandingPage() {
                       <span className="h-10 w-10 rounded-lg border border-slate-200 bg-white flex items-center justify-center">
                         {item.icon}
                       </span>
-                      <span className="font-mono text-xs font-semibold text-slate-400">
+                      <span className="font-mono text-xs font-semibold text-slate-600">
                         STEP {item.step}
                       </span>
                     </div>
@@ -374,7 +374,7 @@ export default function LandingPage() {
         {/* Evidence Separation Principles */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20">
           <div className="max-w-2xl mb-10">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
               Epistemic Discipline
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
@@ -423,7 +423,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
                   Responsible AI &amp; Verified Helplines
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">

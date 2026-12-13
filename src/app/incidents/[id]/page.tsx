@@ -276,7 +276,7 @@ ${scriptDraft}`;
               {incident.language}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="text-slate-400">Category:</span>
+              <span className="text-slate-600">Category:</span>
               <span className="font-semibold text-slate-800">
                 {incident.category}
               </span>
@@ -320,7 +320,7 @@ ${scriptDraft}`;
             <h2 className="text-sm font-semibold text-slate-900">
               Evidence Separation
             </h2>
-            <span className="font-mono text-[11px] text-slate-500">
+            <span className="font-mono text-[11px] text-slate-600">
               Epistemic provenance enforced
             </span>
           </div>
@@ -329,7 +329,7 @@ ${scriptDraft}`;
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-3">
                 <MessageSquareWarning className="h-4 w-4 text-slate-500" />
                 <span>User Claims</span>
-                <span className="ml-auto font-mono text-[10px] text-slate-400">
+                <span className="ml-auto font-mono text-[10px] text-slate-600">
                   UNVERIFIED
                 </span>
               </div>
@@ -347,7 +347,7 @@ ${scriptDraft}`;
               <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E] mb-3">
                 <Eye className="h-4 w-4 text-[#0D9488]" />
                 <span>Observable Evidence</span>
-                <span className="ml-auto font-mono text-[10px] text-[#0F766E]/70">
+                <span className="ml-auto font-mono text-[10px] text-[#0F766E]">
                   GROUNDED
                 </span>
               </div>
@@ -365,7 +365,7 @@ ${scriptDraft}`;
               <div className="flex items-center gap-2 text-xs font-semibold text-[#1E40AF] mb-3">
                 <Sparkles className="h-4 w-4 text-[#1D4ED8]" />
                 <span>AI Inference</span>
-                <span className="ml-auto font-mono text-[10px] text-[#1E40AF]/70">
+                <span className="ml-auto font-mono text-[10px] text-[#1E40AF]">
                   DRAFT
                 </span>
               </div>
@@ -426,7 +426,7 @@ ${scriptDraft}`;
                         <span
                           className={`text-sm font-semibold ${
                             action.completed
-                              ? "line-through text-slate-400"
+                              ? "line-through text-slate-600"
                               : "text-slate-900"
                           }`}
                         >
@@ -445,9 +445,7 @@ ${scriptDraft}`;
                         </span>
                       </div>
                       <p
-                        className={`mt-1 text-xs leading-relaxed ${
-                          action.completed ? "text-slate-400" : "text-slate-600"
-                        }`}
+                        className="mt-1 text-xs leading-relaxed text-slate-600"
                       >
                         {action.detail}
                       </p>

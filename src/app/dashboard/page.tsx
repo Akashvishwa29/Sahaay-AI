@@ -318,7 +318,7 @@ export default function DashboardPage() {
                           </span>
                         )}
                       </div>
-                      <span className="font-mono text-[11px] text-slate-400 tabular-nums shrink-0">
+                      <span className="font-mono text-[11px] text-slate-600 tabular-nums shrink-0">
                         {formatRelativeTime(inc.createdAt)}
                       </span>
                     </div>

@@ -59,7 +59,7 @@ export function IncidentMap({
         <svg
           viewBox="0 0 800 420"
           className="w-full h-[300px] sm:h-[340px] block"
-          role="img"
+          role="group"
           aria-label="Interactive incident sector map showing active emergency pins"
         >
           {/* Base city grid blocks */}

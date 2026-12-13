@@ -465,7 +465,7 @@ export default function ReportEmergencyPage() {
                 >
                   What is happening right now?
                 </label>
-                <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+                <span className="font-mono text-[11px] text-slate-600 tabular-nums">
                   {description.length}/4000
                 </span>
               </div>
@@ -481,7 +481,7 @@ export default function ReportEmergencyPage() {
 
               {/* Quick simulated test inputs */}
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-[0.08em]">
+                <span className="text-[11px] font-mono text-slate-600 uppercase tracking-[0.08em]">
                   Try sample:
                 </span>
                 {QUICK_SCENARIOS.map((s) => (
@@ -768,7 +768,7 @@ export default function ReportEmergencyPage() {
         </form>
 
         {/* Right Side Safety & Live Processing Guide */}
-        <aside className="lg:col-span-4 space-y-4">
+        <aside aria-label="Reporting guidance" className="lg:col-span-4 space-y-4">
           {isAnalyzing && (
             <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-5 space-y-3">
               <div className="flex items-center gap-2">

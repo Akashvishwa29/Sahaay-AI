@@ -229,22 +229,20 @@ export default function FusionWorkspacePage() {
               return (
                 <div
                   key={inc.id}
-                  onClick={() => toggleSelect(inc.id)}
-                  role="checkbox"
-                  aria-checked={checked}
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      toggleSelect(inc.id);
-                    }
-                  }}
-                  className={`p-4 cursor-pointer transition-colors ${
+                  className={`relative p-4 transition-colors ${
                     checked
                       ? "bg-[#EFF6FF]/60 border-l-2 border-l-[#1D4ED8]"
                       : "hover:bg-slate-50 border-l-2 border-l-transparent"
                   }`}
                 >
+                  <input
+                    type="checkbox"
+                    aria-label={`Select ${inc.id}: ${inc.title}`}
+                    checked={checked}
+                    disabled={!checked && selectedIds.length >= 4}
+                    onChange={() => toggleSelect(inc.id)}
+                    className="absolute inset-0 h-full w-full appearance-none rounded-none cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700"
+                  />
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="font-mono text-[11px] font-semibold text-slate-600">
                       {inc.id}
@@ -264,8 +262,7 @@ export default function FusionWorkspacePage() {
                     </span>
                     <Link
                       href={`/incidents/${inc.id}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-[11px] font-semibold text-[#1D4ED8] hover:underline inline-flex items-center gap-0.5"
+                      className="relative text-[11px] font-semibold text-[#1D4ED8] hover:underline inline-flex items-center gap-0.5"
                     >
                       Inspect <ExternalLink className="h-2.5 w-2.5" />
                     </Link>
@@ -326,7 +323,7 @@ export default function FusionWorkspacePage() {
               <svg
                 viewBox="0 0 640 300"
                 className="w-full h-auto"
-                role="img"
+                role="group"
                 aria-label="SVG graph connecting selected emergency reports to a Proposed Unified Incident node"
               >
                 {/* Bezier connectors */}
@@ -368,7 +365,8 @@ export default function FusionWorkspacePage() {
                       className="cursor-pointer"
                       role="button"
                       tabIndex={0}
-                      aria-label={`Inspect original report ${report.id}`}
+                      aria-label={`${report.id} • ${report.urgency} ${truncatedTitle} ${report.modalities.join(" + ").toUpperCase()} • click to inspect`}
+                      aria-pressed={isInspected}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                           e.preventDefault();

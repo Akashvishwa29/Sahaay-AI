@@ -81,13 +81,14 @@ export function AppShell({
     <div className="min-h-screen flex bg-[#F6F7F9] text-[#0F172A]">
       {/* Desktop Collapsible Navy Sidebar */}
       <aside
+        aria-label="Workspace sidebar"
         className={`no-print hidden md:flex flex-col shrink-0 bg-[#0B1220] text-slate-200 border-r border-[#1E293B] transition-[width] duration-200 ease-out sticky top-0 h-screen ${
           collapsed ? "w-[72px]" : "w-[232px]"
         }`}
       >
         {/* Brand row */}
         <div className="h-14 px-4 flex items-center justify-between border-b border-[#1E293B]">
-          <Link href="/" className="overflow-hidden" aria-label="Sahaay AI Home">
+          <Link href="/" className="overflow-hidden" aria-label={collapsed ? "Sahaay AI Home" : undefined}>
             <SahaayLogo
               variant="light"
               size={28}
@@ -114,7 +115,7 @@ export function AppShell({
           className="flex-1 px-3 py-4 space-y-1"
         >
           {!collapsed && (
-            <p className="px-3 pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500">
+            <p className="px-3 pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-slate-400">
               Operations
             </p>
           )}
@@ -148,7 +149,7 @@ export function AppShell({
 
           {!collapsed && (
             <div className="pt-6 px-3">
-              <p className="pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500">
+              <p className="pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-slate-400">
                 Engine Status
               </p>
               <div className="rounded-lg border border-[#1E293B] bg-[#111A2E] p-3 text-xs">
@@ -182,7 +183,7 @@ export function AppShell({
             className={`flex items-center justify-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold text-xs transition-colors ${
               collapsed ? "h-10 w-10 mx-auto" : "py-2.5 px-3"
             }`}
-            aria-label="Call 112 National Emergency Number"
+            aria-label={collapsed ? "Call 112 Emergency" : undefined}
           >
             <PhoneCall className="h-4 w-4 shrink-0" />
             {!collapsed && <span>Call 112 Emergency</span>}
@@ -204,6 +205,7 @@ export function AppShell({
             >
               <Link
                 href="/"
+                aria-label="Home"
                 className="hidden sm:inline-flex items-center hover:text-slate-900 transition-colors"
               >
                 <Home className="h-3.5 w-3.5" />
@@ -247,25 +249,27 @@ export function AppShell({
           </div>
         </header>
 
-        {/* Page Title Strip */}
-        {(title || subtitle) && (
-          <div className="bg-white border-b border-slate-200 px-4 md:px-6 py-4">
-            {title && (
-              <h1 className="text-xl md:text-[22px] font-semibold tracking-tight text-slate-900">
-                {title}
-              </h1>
-            )}
-            {subtitle && (
-              <p className="mt-1 text-sm text-slate-600 max-w-3xl">
-                {subtitle}
-              </p>
-            )}
-          </div>
-        )}
+        <main className="flex-1">
+          {/* Page Title Strip */}
+          {(title || subtitle) && (
+            <div className="bg-white border-b border-slate-200 px-4 md:px-6 py-4">
+              {title && (
+                <h1 className="text-xl md:text-[22px] font-semibold tracking-tight text-slate-900">
+                  {title}
+                </h1>
+              )}
+              {subtitle && (
+                <p className="mt-1 text-sm text-slate-600 max-w-3xl">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+          )}
 
-        {/* Workspace Main */}
-        <main className="flex-1 px-4 md:px-6 py-6 max-w-[1440px] w-full mx-auto">
-          {children}
+          {/* Workspace Main */}
+          <div className="px-4 md:px-6 py-6 max-w-[1440px] w-full mx-auto">
+            {children}
+          </div>
         </main>
       </div>
 
