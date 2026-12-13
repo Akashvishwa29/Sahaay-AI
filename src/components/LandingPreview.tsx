@@ -123,6 +123,7 @@ export function LandingPreview() {
                 key={s.id}
                 role="tab"
                 type="button"
+                aria-label={s.label}
                 aria-selected={active}
                 onClick={() => setSelected(s.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
