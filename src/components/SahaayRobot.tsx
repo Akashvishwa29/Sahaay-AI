@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   X,
@@ -71,6 +71,15 @@ export function SahaayRobot() {
   const [showGreeting, setShowGreeting] = useState(true);
   const [lang, setLang] = useState<Lang>("en");
   const t = COPY[lang];
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <div className="no-print fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 flex flex-col items-end gap-2.5">

@@ -30,6 +30,7 @@ export interface ResourceRef {
   description: string;
   sourceLabel: string;
   sourceUrl: string;
+  coverage?: string;
 }
 
 export interface IncidentReport {

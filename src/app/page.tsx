@@ -18,6 +18,12 @@ import { VERIFIED_RESOURCES } from "@/lib/resources";
 export default function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#142033]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[#E34444] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       {/* Approved Midnight-Navy Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#0C1627]/95 backdrop-blur border-b border-[#1E2D47]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -58,7 +64,7 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Exact Approved Full-Width Midnight-Navy Hero */}
         <section
           className="relative bg-[#0C1627] text-white overflow-hidden"

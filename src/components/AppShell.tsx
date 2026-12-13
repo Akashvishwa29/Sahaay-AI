@@ -61,6 +61,18 @@ export function AppShell({
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [geminiLive, setGeminiLive] = useState<boolean | null>(null);
+  const [isOnline, setIsOnline] = useState(true);
+
+  useEffect(() => {
+    const sync = () => setIsOnline(navigator.onLine);
+    sync();
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    return () => {
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -79,6 +91,13 @@ export function AppShell({
 
   return (
     <div className="min-h-screen flex bg-[#F6F7F9] text-[#142033]">
+      {/* WCAG 2.2 AA Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[#0C1627] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Collapsible Midnight-Navy Sidebar (232px) */}
       <aside
         aria-label="Workspace sidebar"
@@ -249,7 +268,23 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
+          {!isOnline && (
+            <div
+              role="alert"
+              className="bg-[#FEF2F2] border-b border-[#FECACA] px-4 md:px-6 py-2.5 text-xs font-medium text-[#991B1B] flex flex-wrap items-center justify-between gap-2"
+            >
+              <span>
+                <strong>Offline / low connectivity detected:</strong> Saved reports remain viewable locally. Live AI analysis requires a connection.
+              </span>
+              <a
+                href="tel:112"
+                className="font-semibold underline underline-offset-2 text-[#E34444]"
+              >
+                Call 112 directly
+              </a>
+            </div>
+          )}
           {/* Page Title Strip */}
           {(title || subtitle) && (
             <div className="bg-white border-b border-slate-200 px-4 md:px-6 py-4">

@@ -10,6 +10,7 @@ export const VERIFIED_RESOURCES: ResourceRef[] = [
       "Single unified emergency response helpline across India for Police, Fire, and Ambulance dispatch.",
     sourceLabel: "112.gov.in (MHA India)",
     sourceUrl: "https://112.gov.in",
+    coverage: "Pan-India (24×7)",
   },
   {
     id: "med-108",
@@ -20,6 +21,7 @@ export const VERIFIED_RESOURCES: ResourceRef[] = [
       "24×7 emergency medical transport and pre-hospital trauma stabilization service across participating states.",
     sourceLabel: "National Health Mission",
     sourceUrl: "https://nhm.gov.in",
+    coverage: "Participating states",
   },
   {
     id: "fire-101",
@@ -30,6 +32,7 @@ export const VERIFIED_RESOURCES: ResourceRef[] = [
       "Direct dispatch line for active structural fires, smoke hazards, gas leaks, and trapped occupants.",
     sourceLabel: "NDMA Fire Safety",
     sourceUrl: "https://ndma.gov.in",
+    coverage: "Pan-India (routed via 112)",
   },
   {
     id: "pol-100",
@@ -40,6 +43,7 @@ export const VERIFIED_RESOURCES: ResourceRef[] = [
       "Immediate law enforcement, traffic accident cordoning, and public safety response.",
     sourceLabel: "Ministry of Home Affairs",
     sourceUrl: "https://www.mha.gov.in",
+    coverage: "Pan-India (routed via 112)",
   },
   {
     id: "ndma-1078",
@@ -50,6 +54,7 @@ export const VERIFIED_RESOURCES: ResourceRef[] = [
       "National Disaster Management Authority control room for floods, earthquakes, heatwaves, and severe weather.",
     sourceLabel: "ndma.gov.in",
     sourceUrl: "https://ndma.gov.in",
+    coverage: "Pan-India (011-1078 outside Delhi)",
   },
   {
     id: "women-1091",
@@ -60,6 +65,7 @@ export const VERIFIED_RESOURCES: ResourceRef[] = [
       "24×7 emergency assistance and distress support for women across India (also reachable via 112).",
     sourceLabel: "MWCD India",
     sourceUrl: "https://wcd.nic.in",
+    coverage: "Pan-India (integrated with 112)",
   },
 ];
 

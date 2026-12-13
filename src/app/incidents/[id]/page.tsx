@@ -37,6 +37,7 @@ import {
   updateDispatcherScript,
   updateIncidentAction,
 } from "@/lib/store";
+import { formatReportSummary, measureScriptReadTime } from "@/lib/formatters";
 import { getResourcesByIds } from "@/lib/resources";
 import type { IncidentReport, UrgencyLevel } from "@/lib/types";
 
@@ -166,21 +167,10 @@ function IncidentReportContent() {
   const totalActions = incident.actions.length;
   const actionPct =
     totalActions > 0 ? Math.round((completedCount / totalActions) * 100) : 0;
-  const wordCount = scriptDraft.trim()
-    ? scriptDraft.trim().split(/\s+/).length
-    : 0;
-  const estSeconds = Math.max(8, Math.round(wordCount / 2.4));
+  const { wordCount, estSeconds } = measureScriptReadTime(scriptDraft);
   const resources = getResourcesByIds(incident.recommendedResourceIds);
 
-  const summaryExportText = `Sahaay AI Emergency Report — ${incident.id}
-Title: ${incident.title}
-Urgency: ${incident.urgency} (${incident.urgencyScore}/100)
-Category: ${incident.category}
-Location: ${incident.locationLabel}
-Summary: ${incident.summary}
-
-Dispatcher Script (112):
-${scriptDraft}`;
+  const summaryExportText = formatReportSummary(incident, scriptDraft);
 
   return (
     <AppShell

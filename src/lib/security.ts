@@ -110,3 +110,12 @@ export function checkRateLimit(
 export function resetRateLimitsForTest(): void {
   rateBuckets.clear();
 }
+
+/** Validates external/tel links so unsafe schemes (e.g. javascript:) cannot be rendered. */
+export function safeHref(url: string): string {
+  const trimmed = url.trim();
+  if (/^https:\/\//i.test(trimmed) || /^tel:[0-9+*-]{2,20}$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return "#";
+}
