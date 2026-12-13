@@ -106,6 +106,23 @@ export function resetDemoData(): IncidentReport[] {
   return SEED_INCIDENTS;
 }
 
+/** Deletes a single incident record from local browser storage. */
+export function deleteIncident(incidentId: string): IncidentReport[] {
+  const next = loadIncidents().filter((item) => item.id !== incidentId);
+  safeWrite(next);
+  return next;
+}
+
+/** Permanently deletes all stored incident records from local browser storage. */
+export function clearAllIncidents(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function generateIncidentId(): string {
   const suffix = Math.floor(1000 + Math.random() * 9000);
   return `INC-${suffix}`;

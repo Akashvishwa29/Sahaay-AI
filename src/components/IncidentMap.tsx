@@ -199,7 +199,7 @@ export function IncidentMap({
                 )}
                 <circle r="10" fill={color} stroke="#FFFFFF" strokeWidth="2.5" />
                 <text
-                  y="-16"
+                  y={inc.id === "INC-2404" ? "26" : "-16"}
                   textAnchor="middle"
                   className="fill-slate-800"
                   style={{

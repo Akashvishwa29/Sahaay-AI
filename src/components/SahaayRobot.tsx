@@ -156,7 +156,7 @@ export function SahaayRobot() {
             </div>
             <a
               href="tel:112"
-              className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-3 py-2.5 text-xs font-semibold text-white transition-colors"
+              className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#C81E1E] hover:bg-[#A51616] px-3 py-2.5 text-xs font-semibold text-white transition-colors"
             >
               <PhoneCall className="h-4 w-4" />
               <span>{t.call112}</span>

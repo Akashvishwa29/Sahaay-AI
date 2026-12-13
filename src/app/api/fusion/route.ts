@@ -10,7 +10,7 @@ import {
 import {
   checkRateLimit,
   getClientKey,
-  isRequestBodyWithinLimit,
+  readJsonWithByteLimit,
   safeLogError,
 } from "@/lib/security";
 
@@ -43,16 +43,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!isRequestBodyWithinLimit(req.headers, 2 * 1024 * 1024)) {
-      throw new PayloadTooLargeError(
-        "Fusion payload exceeds the 2 MB request limit."
-      );
-    }
-
-    const json = await req.json().catch(() => {
+    const bodyResult = await readJsonWithByteLimit(req, 2 * 1024 * 1024);
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        throw new PayloadTooLargeError(
+          "Fusion payload exceeds the 2 MB request limit."
+        );
+      }
       throw new ValidationError("Malformed JSON request body.");
-    });
-    const parsed = RequestSchema.safeParse(json);
+    }
+    const parsed = RequestSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       throw new ValidationError("Select at least 2 valid reports to compare.");
     }

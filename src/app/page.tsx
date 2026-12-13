@@ -56,7 +56,7 @@ export default function LandingPage() {
             </a>
             <Link
               href="/report"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#E34444] hover:bg-[#CC3333] px-4 py-2 text-xs font-semibold text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C81E1E] hover:bg-[#A51616] px-4 py-2 text-xs font-semibold text-white transition-colors"
             >
               <span>Report Incident</span>
             </Link>
@@ -75,7 +75,7 @@ export default function LandingPage() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
             {/* Left Copy Column */}
-            <div className="lg:col-span-5 space-y-5 animate-fade-up relative z-10">
+            <div className="lg:col-span-5 space-y-5 relative z-10">
               <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.22em] text-[#8BB8E8]">
                 AI FOR HUMANITY
               </p>
@@ -94,7 +94,7 @@ export default function LandingPage() {
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/report"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-red-950/30 transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C81E1E] hover:bg-[#A51616] px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-red-950/30 transition-all hover:scale-[1.02]"
                 >
                   <span>Report Emergency</span>
                   <ArrowRight className="h-4 w-4" />
@@ -113,7 +113,7 @@ export default function LandingPage() {
             </div>
 
             {/* Right Photorealistic 3D Earth Globe Column */}
-            <div className="lg:col-span-7 animate-fade-up stagger-2">
+            <div className="lg:col-span-7">
               <HeroGlobe />
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function LandingPage() {
         <section id="platform" className="bg-white py-20 md:py-24 border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-14">
-              <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#E34444] mb-3">
+              <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#C81E1E] mb-3">
                 FROM CRISIS TO ACTION
               </p>
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.025em] leading-[1.1] text-[#142033]">
@@ -160,7 +160,7 @@ export default function LandingPage() {
                   className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="font-mono text-sm font-semibold text-[#E34444] tabular-nums">
+                    <span className="font-mono text-sm font-semibold text-[#C81E1E] tabular-nums">
                       {step.num}
                     </span>
                     <h3 className="mt-4 text-xl font-medium tracking-tight text-[#142033]">
@@ -187,7 +187,7 @@ export default function LandingPage() {
         <section id="intelligence" className="bg-[#F6F7F9] py-20 md:py-24 border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-10">
-              <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-slate-500 mb-2">
+              <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-slate-600 mb-2">
                 LIVE PREVIEW · SIMULATED DATA
               </p>
               <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#142033]">
@@ -225,7 +225,7 @@ export default function LandingPage() {
               </div>
               <Link
                 href="/fusion"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#C81E1E] hover:bg-[#A51616] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               >
                 <span>Open Incident Fusion</span>
                 <ArrowRight className="h-4 w-4" />
@@ -383,7 +383,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#E34444] mb-2">
+                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#C81E1E] mb-2">
                   VERIFIED CONTACTS
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#142033]">
@@ -393,7 +393,7 @@ export default function LandingPage() {
               <p className="text-xs text-slate-600 max-w-sm leading-relaxed">
                 Sahaay.ai does not replace official emergency dispatch. In
                 life-threatening emergencies, call{" "}
-                <strong className="text-[#E34444]">112</strong> immediately.
+                <strong className="text-[#C81E1E]">112</strong> immediately.
               </p>
             </div>
 
@@ -410,7 +410,7 @@ export default function LandingPage() {
                       </span>
                       <a
                         href={`tel:${res.number}`}
-                        className="font-mono text-lg font-bold text-[#E34444] hover:text-[#CC3333] tabular-nums"
+                        className="font-mono text-lg font-bold text-[#C81E1E] hover:text-[#A51616] tabular-nums"
                       >
                         {res.number}
                       </a>
@@ -469,7 +469,7 @@ export default function LandingPage() {
             </Link>
             <a
               href="tel:112"
-              className="text-[#E34444] hover:text-red-300 font-semibold"
+              className="text-[#F87171] hover:text-red-300 font-semibold"
             >
               Emergency: 112
             </a>

@@ -199,7 +199,7 @@ export function AppShell({
         <div className="p-3 border-t border-[#1E2D47]">
           <a
             href="tel:112"
-            className={`flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] text-white font-semibold text-xs transition-colors ${
+            className={`flex items-center justify-center gap-2 rounded-lg bg-[#C81E1E] hover:bg-[#A51616] text-white font-semibold text-xs transition-colors ${
               collapsed ? "h-10 w-10 mx-auto" : "py-2.5 px-3"
             }`}
             aria-label={collapsed ? "Call 112 Emergency" : undefined}
@@ -260,7 +260,7 @@ export function AppShell({
             </a>
             <Link
               href="/report"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-[#E34444] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#CC3333] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-[#C81E1E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#A51616] transition-colors"
             >
               <PlusCircle className="h-3.5 w-3.5" />
               <span>New Incident</span>

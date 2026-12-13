@@ -131,3 +131,57 @@ export function isRequestBodyWithinLimit(
   if (!Number.isFinite(parsed) || parsed < 0) return true;
   return parsed <= maxBytes;
 }
+
+/**
+ * Reads and parses a JSON Request body while strictly enforcing a real streamed
+ * byte limit, protecting against missing, invalid, or spoofed Content-Length headers.
+ */
+export async function readJsonWithByteLimit(
+  req: Request,
+  maxBytes = 12 * 1024 * 1024
+): Promise<{ ok: true; data: unknown } | { ok: false; reason: "too_large" | "invalid_json" }> {
+  if (!isRequestBodyWithinLimit(req.headers, maxBytes)) {
+    return { ok: false, reason: "too_large" };
+  }
+
+  if (!req.body) {
+    return { ok: false, reason: "invalid_json" };
+  }
+
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value) {
+        totalBytes += value.byteLength;
+        if (totalBytes > maxBytes) {
+          await reader.cancel().catch(() => {});
+          return { ok: false, reason: "too_large" };
+        }
+        chunks.push(value);
+      }
+    }
+  } catch {
+    return { ok: false, reason: "invalid_json" };
+  }
+
+  try {
+    const merged = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      merged.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    const text = new TextDecoder().decode(merged);
+    if (!text.trim()) {
+      return { ok: false, reason: "invalid_json" };
+    }
+    return { ok: true, data: JSON.parse(text) };
+  } catch {
+    return { ok: false, reason: "invalid_json" };
+  }
+}

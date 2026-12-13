@@ -13,7 +13,7 @@ import {
   estimateBase64Bytes,
   getClientKey,
   isAllowedMediaMimeType,
-  isRequestBodyWithinLimit,
+  readJsonWithByteLimit,
   safeLogError,
 } from "@/lib/security";
 
@@ -45,16 +45,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!isRequestBodyWithinLimit(req.headers)) {
-      throw new PayloadTooLargeError(
-        "Report payload exceeds the 12 MB request limit."
-      );
-    }
-
-    const json = await req.json().catch(() => {
+    const bodyResult = await readJsonWithByteLimit(req, 12 * 1024 * 1024);
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        throw new PayloadTooLargeError(
+          "Report payload exceeds the 12 MB request limit."
+        );
+      }
       throw new ValidationError("Malformed JSON request body.");
-    });
-    const parsed = RequestSchema.safeParse(json);
+    }
+    const parsed = RequestSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       throw new ValidationError("Invalid report payload.");
     }

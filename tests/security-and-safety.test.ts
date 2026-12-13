@@ -7,6 +7,7 @@ import {
   estimateBase64Bytes,
   getClientKey,
   isAllowedMediaMimeType,
+  readJsonWithByteLimit,
   resetRateLimitsForTest,
   safeLogError,
   sanitizeUntrustedText,
@@ -227,6 +228,45 @@ test("analyzeEmergency and compareReportsForFusion safely fall back when Gemini 
   }
 });
 
+test("readJsonWithByteLimit enforces streamed byte cap even with missing or spoofed Content-Length", async () => {
+  // Valid JSON without Content-Length
+  const okReq = new Request("http://localhost/test", {
+    method: "POST",
+    body: JSON.stringify({ hello: "world" }),
+  });
+  const okRes = await readJsonWithByteLimit(okReq, 1024);
+  assert.equal(okRes.ok, true);
+
+  // Oversized streamed body with spoofed small Content-Length header
+  const bigBody = JSON.stringify({ data: "X".repeat(2000) });
+  const spoofedReq = new Request("http://localhost/test", {
+    method: "POST",
+    headers: { "content-length": "10" },
+    body: bigBody,
+  });
+  const bigRes = await readJsonWithByteLimit(spoofedReq, 500);
+  assert.equal(bigRes.ok, false);
+  if (!bigRes.ok) assert.equal(bigRes.reason, "too_large");
+
+  // Malformed JSON
+  const badReq = new Request("http://localhost/test", {
+    method: "POST",
+    body: "{not valid json",
+  });
+  const badRes = await readJsonWithByteLimit(badReq, 500);
+  assert.equal(badRes.ok, false);
+  if (!badRes.ok) assert.equal(badRes.reason, "invalid_json");
+
+  // Empty body
+  const emptyReq = new Request("http://localhost/test", {
+    method: "POST",
+    body: "   ",
+  });
+  const emptyRes = await readJsonWithByteLimit(emptyReq, 500);
+  assert.equal(emptyRes.ok, false);
+  if (!emptyRes.ok) assert.equal(emptyRes.reason, "invalid_json");
+});
+
 test("analyzeEmergency parses mocked live Gemini JSON response with Zod and safety floor", async () => {
   const prevKey = process.env.GEMINI_API_KEY;
   const prevFetch = globalThis.fetch;
@@ -283,4 +323,43 @@ test("analyzeEmergency parses mocked live Gemini JSON response with Zod and safe
     if (prevKey === undefined) delete process.env.GEMINI_API_KEY;
     else process.env.GEMINI_API_KEY = prevKey;
   }
+});
+
+test("readJsonWithByteLimit enforces streamed byte cap even with missing or spoofed Content-Length", async () => {
+  // Valid JSON without Content-Length
+  const okReq = new Request("http://localhost/test", {
+    method: "POST",
+    body: JSON.stringify({ hello: "world" }),
+  });
+  const okRes = await readJsonWithByteLimit(okReq, 1024);
+  assert.equal(okRes.ok, true);
+
+  // Oversized streamed body with spoofed small Content-Length header
+  const bigBody = JSON.stringify({ data: "X".repeat(2000) });
+  const spoofedReq = new Request("http://localhost/test", {
+    method: "POST",
+    headers: { "content-length": "10" },
+    body: bigBody,
+  });
+  const bigRes = await readJsonWithByteLimit(spoofedReq, 500);
+  assert.equal(bigRes.ok, false);
+  if (!bigRes.ok) assert.equal(bigRes.reason, "too_large");
+
+  // Malformed JSON
+  const badReq = new Request("http://localhost/test", {
+    method: "POST",
+    body: "{not valid json",
+  });
+  const badRes = await readJsonWithByteLimit(badReq, 500);
+  assert.equal(badRes.ok, false);
+  if (!badRes.ok) assert.equal(badRes.reason, "invalid_json");
+
+  // Empty body
+  const emptyReq = new Request("http://localhost/test", {
+    method: "POST",
+    body: "   ",
+  });
+  const emptyRes = await readJsonWithByteLimit(emptyReq, 500);
+  assert.equal(emptyRes.ok, false);
+  if (!emptyRes.ok) assert.equal(emptyRes.reason, "invalid_json");
 });
