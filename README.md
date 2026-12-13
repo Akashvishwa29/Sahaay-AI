@@ -2,6 +2,9 @@
 
 **Emergency Intelligence & Multimodal Triage Platform**
 
+**Live Production URL:** [https://sahaay-ai-tau.vercel.app](https://sahaay-ai-tau.vercel.app)  
+**GitHub Repository:** [https://github.com/Akashvishwa29/Sahaay-AI](https://github.com/Akashvishwa29/Sahaay-AI)
+
 Sahaay AI transforms fragmented emergency inputs — text descriptions, scene photos, map/chat screenshots, and voice memos — into structured, evidence-separated intelligence reports, prioritized action checklists, and dispatcher-ready `112` call scripts.
 
 > **Safety Notice:** Sahaay AI is a triage and structuring aid, not an official emergency dispatch service. In life-threatening situations in India, call **112** immediately. Correlation between reports is never treated as independent factual verification.
