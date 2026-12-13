@@ -1,467 +1,253 @@
 "use client";
 
 import React, { useState } from "react";
+import {
+  Layers,
+  AlertTriangle,
+  GitMerge,
+  ShieldCheck,
+} from "lucide-react";
 
-interface SignalMarker {
+interface SignalDot {
   id: string;
-  label: string;
-  sub: string;
-  x: number;
-  y: number;
-  color: "#E34444" | "#8BB8E8";
+  city: string;
+  top: string;
+  left: string;
+  color: string;
 }
 
-const SIGNALS: SignalMarker[] = [
-  {
-    id: "sig-del",
-    label: "Delhi · Fusion",
-    sub: "2 linked reports",
-    x: 274,
-    y: 162,
-    color: "#8BB8E8",
-  },
-  {
-    id: "sig-mum",
-    label: "Mumbai · 112",
-    sub: "Simulated alert",
-    x: 256,
-    y: 222,
-    color: "#E34444",
-  },
-  {
-    id: "sig-blr",
-    label: "Bengaluru · Med",
-    sub: "Simulated alert",
-    x: 276,
-    y: 264,
-    color: "#E34444",
-  },
-  {
-    id: "sig-kol",
-    label: "Kolkata · Relay",
-    sub: "Hindi & English",
-    x: 320,
-    y: 204,
-    color: "#8BB8E8",
-  },
+const INDIA_SIGNALS: SignalDot[] = [
+  { id: "del", city: "Delhi", top: "46%", left: "48%", color: "#60A5FA" },
+  { id: "mum", city: "Mumbai", top: "57%", left: "44%", color: "#E34444" },
+  { id: "blr", city: "Bengaluru", top: "64%", left: "48%", color: "#E34444" },
+  { id: "kol", city: "Kolkata", top: "54%", left: "57%", color: "#60A5FA" },
 ];
 
 export function HeroGlobe() {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [activeId, setActiveId] = useState<string>("sig-del");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
     setOffset({ x: nx, y: ny });
   };
 
   const handleMouseLeave = () => setOffset({ x: 0, y: 0 });
-  const active = SIGNALS.find((s) => s.id === activeId) ?? SIGNALS[0];
 
   return (
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[560px] mx-auto select-none"
+      className="relative w-full max-w-[680px] mx-auto select-none lg:scale-[1.08] lg:translate-x-4"
     >
-      {/* Cinematic atmospheric lighting halo */}
+      {/* Cinematic atmospheric glow behind Earth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-full"
+        className="pointer-events-none absolute -inset-10 rounded-full"
         style={{
           background:
-            "radial-gradient(circle at 46% 42%, rgba(96,165,250,0.22) 0%, rgba(14,34,68,0.08) 46%, rgba(12,22,39,0) 72%)",
+            "radial-gradient(circle at 46% 44%, rgba(59,130,246,0.30) 0%, rgba(30,64,175,0.12) 42%, rgba(12,22,39,0) 72%)",
         }}
       />
 
+      {/* Parallax wrapper */}
       <div
+        className="relative aspect-square w-full"
         style={{
           transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
           transition: "transform 220ms ease-out",
         }}
       >
+        {/* Photorealistic 3D Earth Asset centered on India */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/earth-india.jpg"
+          alt="Photorealistic 3D Earth centered on India with glowing city lights and atmospheric horizon"
+          className="w-full h-full object-contain mix-blend-screen pointer-events-none"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(circle at 50% 50%, black 56%, rgba(0,0,0,0.6) 68%, transparent 78%)",
+            maskImage:
+              "radial-gradient(circle at 50% 50%, black 56%, rgba(0,0,0,0.6) 68%, transparent 78%)",
+          }}
+        />
+
+        {/* Animated Orbital Paths & Signal Arcs Overlay */}
         <svg
-          viewBox="0 0 560 440"
-          className="w-full h-auto block"
-          role="img"
-          aria-label="Glowing 3D Earth visualization centered on India with illuminated boundaries, orbital paths, and simulated emergency signals."
+          viewBox="0 0 600 600"
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          aria-hidden="true"
         >
-          <defs>
-            {/* Deep realistic ocean shading */}
-            <radialGradient id="earthOcean3D" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stopColor="#1E4A84" />
-              <stop offset="38%" stopColor="#102A52" />
-              <stop offset="76%" stopColor="#091831" />
-              <stop offset="100%" stopColor="#050C1A" />
-            </radialGradient>
-
-            {/* Atmospheric Fresnel rim */}
-            <radialGradient id="earthAtmo" cx="50%" cy="50%" r="52%">
-              <stop offset="78%" stopColor="#60A5FA" stopOpacity="0" />
-              <stop offset="90%" stopColor="#60A5FA" stopOpacity="0.22" />
-              <stop offset="97%" stopColor="#93C5FD" stopOpacity="0.48" />
-              <stop offset="100%" stopColor="#BFDBFE" stopOpacity="0" />
-            </radialGradient>
-
-            {/* Top-left solar specular reflection */}
-            <radialGradient id="earthSpec" cx="28%" cy="22%" r="48%">
-              <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.24" />
-              <stop offset="45%" stopColor="#60A5FA" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#0C1627" stopOpacity="0" />
-            </radialGradient>
-
-            {/* Lower-right terminator shadow */}
-            <radialGradient id="earthShadow" cx="78%" cy="74%" r="62%">
-              <stop offset="0%" stopColor="#020612" stopOpacity="0.72" />
-              <stop offset="55%" stopColor="#020612" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#020612" stopOpacity="0" />
-            </radialGradient>
-
-            {/* Subtle illuminated landmass gradient */}
-            <linearGradient id="indiaGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.58" />
-              <stop offset="55%" stopColor="#1D4ED8" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#0E3A6E" stopOpacity="0.52" />
-            </linearGradient>
-
-            <clipPath id="earthClip">
-              <circle cx="280" cy="218" r="154" />
-            </clipPath>
-          </defs>
-
-          {/* Distant starfield accents */}
-          {[
-            [42, 46, 1.2],
-            [96, 82, 0.9],
-            [492, 54, 1.1],
-            [522, 134, 0.8],
-            [56, 336, 1.0],
-            [498, 344, 1.2],
-            [442, 382, 0.9],
-            [132, 392, 0.8],
-          ].map(([cx, cy, r], i) => (
-            <circle
-              key={i}
-              cx={cx}
-              cy={cy}
-              r={r}
-              fill="#CBD5E1"
-              opacity={0.45}
-            />
-          ))}
-
-          {/* Outer atmospheric halo */}
-          <circle cx="280" cy="218" r="172" fill="url(#earthAtmo)" />
-
-          {/* Animated Orbital Paths */}
+          {/* Bright blue outer orbital rings */}
           <ellipse
-            cx="280"
-            cy="218"
-            rx="218"
-            ry="76"
-            transform="rotate(-19 280 218)"
+            cx="300"
+            cy="300"
+            rx="276"
+            ry="102"
+            transform="rotate(-22 300 300)"
             fill="none"
-            stroke="#8BB8E8"
-            strokeOpacity="0.28"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-            className="animate-dash-flow"
-          />
-          <ellipse
-            cx="280"
-            cy="218"
-            rx="200"
-            ry="114"
-            transform="rotate(24 280 218)"
-            fill="none"
-            stroke="#E34444"
-            strokeOpacity="0.22"
-            strokeWidth="1"
-            strokeDasharray="3 8"
-            className="animate-dash-flow"
-          />
-
-          {/* 3D Ocean Sphere */}
-          <circle
-            cx="280"
-            cy="218"
-            r="154"
-            fill="url(#earthOcean3D)"
             stroke="#60A5FA"
+            strokeOpacity="0.48"
+            strokeWidth="1.4"
+            strokeDasharray="6 7"
+            className="animate-dash-flow"
+          />
+          <ellipse
+            cx="300"
+            cy="300"
+            rx="258"
+            ry="142"
+            transform="rotate(26 300 300)"
+            fill="none"
+            stroke="#93C5FD"
             strokeOpacity="0.32"
             strokeWidth="1.2"
+            strokeDasharray="5 9"
+            className="animate-dash-flow"
           />
-
-          {/* Clipped Continents, Illuminated India, and Lat/Lng Grid */}
-          <g clipPath="url(#earthClip)">
-            {/* Subtle curved latitude / longitude grid */}
-            {[-100, -52, 0, 52, 100].map((dy) => {
-              const rx = Math.sqrt(Math.max(10, 154 * 154 - dy * dy));
-              return (
-                <ellipse
-                  key={dy}
-                  cx="280"
-                  cy={218 + dy}
-                  rx={rx}
-                  ry={Math.max(8, rx * 0.24)}
-                  fill="none"
-                  stroke="#93C5FD"
-                  strokeOpacity="0.12"
-                  strokeWidth="0.8"
-                />
-              );
-            })}
-            {[46, 94, 132].map((rx) => (
-              <ellipse
-                key={rx}
-                cx="280"
-                cy="218"
-                rx={rx}
-                ry="154"
-                fill="none"
-                stroke="#93C5FD"
-                strokeOpacity="0.12"
-                strokeWidth="0.8"
-              />
-            ))}
-
-            {/* Surrounding Eurasian / Middle East / Africa coastlines */}
-            <path
-              d="M126 164 L162 146 L210 132 L248 142 L262 158 L244 184 L212 192 L182 224 L168 274 L148 258 L126 218 Z"
-              fill="#152B4A"
-              stroke="#60A5FA"
-              strokeOpacity="0.28"
-              strokeWidth="0.9"
-            />
-            <path
-              d="M192 92 L268 78 L342 86 L402 114 L424 152 L396 184 L360 198 L338 188 L322 158 L280 144 L236 142 L206 126 Z"
-              fill="#173156"
-              stroke="#60A5FA"
-              strokeOpacity="0.32"
-              strokeWidth="0.9"
-            />
-            {/* Southeast Asia & islands */}
-            <path
-              d="M332 194 L362 184 L388 212 L380 248 L360 258 L346 234 Z"
-              fill="#162F52"
-              stroke="#60A5FA"
-              strokeOpacity="0.26"
-              strokeWidth="0.85"
-            />
-            {/* Indian Ocean / Sri Lanka */}
-            <ellipse
-              cx="287"
-              cy="286"
-              rx="4.5"
-              ry="7"
-              fill="#2B5EA4"
-              stroke="#93C5FD"
-              strokeOpacity="0.65"
-              strokeWidth="0.9"
-            />
-
-            {/* Illuminated INDIA Subcontinent (centered hero focal point) */}
-            <path
-              d="M262 136 L284 134 L298 146 L296 164 L318 176 L336 174 L344 188 L328 202 L316 206 L300 232 L286 266 L276 276 L266 254 L256 226 L244 202 L248 182 L256 166 L252 148 Z"
-              fill="url(#indiaGlow)"
-              stroke="#93C5FD"
-              strokeOpacity="0.9"
-              strokeWidth="1.35"
-              strokeLinejoin="round"
-            />
-
-            {/* Subtle internal illuminated India grid/corridor lines */}
-            <path
-              d="M274 162 L256 222 L276 264 M274 162 L320 204 L276 264 M256 222 L320 204"
-              fill="none"
-              stroke="#BFDBFE"
-              strokeOpacity="0.35"
-              strokeWidth="0.9"
-            />
-
-            {/* Specular highlight & realistic dark terminator */}
-            <circle cx="280" cy="218" r="154" fill="url(#earthSpec)" />
-            <circle cx="280" cy="218" r="154" fill="url(#earthShadow)" />
-          </g>
-
-          {/* Subtle glowing Earth horizon crescent on top-left limb */}
+          {/* Subtle glowing Earth horizon arc */}
           <path
-            d="M 152 138 A 154 154 0 0 1 356 84"
+            d="M 104 260 A 212 212 0 0 1 398 112"
             fill="none"
             stroke="#BFDBFE"
-            strokeOpacity="0.6"
-            strokeWidth="1.8"
+            strokeOpacity="0.45"
+            strokeWidth="2"
             strokeLinecap="round"
           />
 
-          {/* Animated dashed great-circle connections between signals */}
+          {/* Dashed connections between Indian emergency signal coordinates */}
           <path
-            d="M 274 162 Q 248 188 256 222"
+            d="M 288 276 Q 254 310 264 342"
             fill="none"
             stroke="#E34444"
-            strokeWidth="1.6"
-            strokeDasharray="4 4"
-            className="animate-dash-flow"
-          />
-          <path
-            d="M 256 222 Q 262 248 276 264"
-            fill="none"
-            stroke="#E34444"
-            strokeWidth="1.6"
-            strokeDasharray="4 4"
-            className="animate-dash-flow"
-          />
-          <path
-            d="M 274 162 Q 302 174 320 204"
-            fill="none"
-            stroke="#8BB8E8"
-            strokeWidth="1.5"
+            strokeWidth="2"
             strokeDasharray="5 5"
             className="animate-dash-flow"
           />
           <path
-            d="M 320 204 Q 304 242 276 264"
+            d="M 264 342 Q 272 368 288 384"
             fill="none"
-            stroke="#8BB8E8"
-            strokeWidth="1.3"
+            stroke="#E34444"
+            strokeWidth="2"
+            strokeDasharray="5 5"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M 288 276 Q 318 292 342 324"
+            fill="none"
+            stroke="#60A5FA"
+            strokeWidth="1.8"
+            strokeDasharray="5 5"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M 342 324 Q 322 362 288 384"
+            fill="none"
+            stroke="#60A5FA"
+            strokeWidth="1.6"
             strokeDasharray="4 6"
             className="animate-dash-flow"
           />
-
-          {/* Pulsating India Emergency Signal Markers */}
-          {SIGNALS.map((sig) => {
-            const isActive = sig.id === activeId;
-            return (
-              <g
-                key={sig.id}
-                transform={`translate(${sig.x}, ${sig.y})`}
-                onClick={() => setActiveId(sig.id)}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                aria-label={`${sig.label}: ${sig.sub}`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActiveId(sig.id);
-                  }
-                }}
-              >
-                <circle
-                  r={isActive ? 16 : 12}
-                  fill={sig.color}
-                  opacity="0.28"
-                  className="animate-pulse-ring"
-                />
-                <circle
-                  r={isActive ? 6 : 4.8}
-                  fill={sig.color}
-                  stroke="#FFFFFF"
-                  strokeWidth="1.4"
-                />
-              </g>
-            );
-          })}
-
-          {/* Floating Intelligence Callouts */}
-          <g transform="translate(352, 108)">
-            <rect
-              width="148"
-              height="44"
-              rx="8"
-              fill="#0E1D34"
-              fillOpacity="0.92"
-              stroke="#60A5FA"
-              strokeOpacity="0.38"
-              strokeWidth="1"
-            />
-            <circle cx="14" cy="15" r="3.5" fill="#8BB8E8" />
-            <text
-              x="24"
-              y="18"
-              fill="#FFFFFF"
-              style={{ fontSize: "10.5px", fontWeight: 600 }}
-            >
-              Incident Fusion
-            </text>
-            <text
-              x="14"
-              y="33"
-              fill="#8BB8E8"
-              style={{ fontSize: "9px", fontFamily: "monospace" }}
-            >
-              India · 2 linked signals
-            </text>
-          </g>
-
-          <g transform="translate(42, 134)">
-            <rect
-              width="146"
-              height="44"
-              rx="8"
-              fill="#0E1D34"
-              fillOpacity="0.92"
-              stroke="#E34444"
-              strokeOpacity="0.42"
-              strokeWidth="1"
-            />
-            <circle cx="14" cy="15" r="3.5" fill="#E34444" />
-            <text
-              x="24"
-              y="18"
-              fill="#FFFFFF"
-              style={{ fontSize: "10.5px", fontWeight: 600 }}
-            >
-              {active.label}
-            </text>
-            <text
-              x="14"
-              y="33"
-              fill="#CBD5E1"
-              style={{ fontSize: "9px", fontFamily: "monospace" }}
-            >
-              {active.sub}
-            </text>
-          </g>
-
-          <g transform="translate(342, 274)">
-            <rect
-              width="156"
-              height="44"
-              rx="8"
-              fill="#0E1D34"
-              fillOpacity="0.92"
-              stroke="#F59E0B"
-              strokeOpacity="0.42"
-              strokeWidth="1"
-            />
-            <circle cx="14" cy="15" r="3.5" fill="#F59E0B" />
-            <text
-              x="24"
-              y="18"
-              fill="#FFFFFF"
-              style={{ fontSize: "10.5px", fontWeight: 600 }}
-            >
-              Claims ≠ Verified
-            </text>
-            <text
-              x="14"
-              y="33"
-              fill="#94A3B8"
-              style={{ fontSize: "9px", fontFamily: "monospace" }}
-            >
-              Epistemic separation
-            </text>
-          </g>
         </svg>
+
+        {/* Pulsating Emergency Signal Pins */}
+        {INDIA_SIGNALS.map((sig) => (
+          <div
+            key={sig.id}
+            style={{ top: sig.top, left: sig.left }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          >
+            <span
+              className="absolute -inset-2.5 rounded-full animate-pulse-ring"
+              style={{ backgroundColor: sig.color, opacity: 0.45 }}
+            />
+            <span
+              className="relative block h-3 w-3 rounded-full border-2 border-white shadow-lg"
+              style={{ backgroundColor: sig.color }}
+            />
+          </div>
+        ))}
+
+        {/* 4 Approved Floating Intelligence Labels */}
+        <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[#60A5FA]/45 bg-[#0C192E]/88 backdrop-blur-md px-3.5 py-2.5 shadow-xl shadow-black/40 absolute top-[14%] left-[-2%]">
+          <span className="h-7 w-7 rounded-md bg-[#1D4ED8]/25 border border-[#60A5FA]/40 flex items-center justify-center text-[#93C5FD]">
+            <Layers className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-[12px] font-semibold text-white leading-tight">
+              Multimodal Inputs
+            </p>
+            <p className="text-[10px] font-mono text-[#93C5FD]">
+              Text · Photo · Voice
+            </p>
+          </div>
+        </div>
+
+        <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[#E34444]/50 bg-[#0C192E]/88 backdrop-blur-md px-3.5 py-2.5 shadow-xl shadow-black/40 absolute top-[12%] right-[-1%]">
+          <span className="h-7 w-7 rounded-md bg-[#E34444]/20 border border-[#E34444]/45 flex items-center justify-center text-[#FCA5A5]">
+            <AlertTriangle className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-[12px] font-semibold text-white leading-tight">
+              Urgency Detected
+            </p>
+            <p className="text-[10px] font-mono text-[#FCA5A5]">
+              Critical · Simulated
+            </p>
+          </div>
+        </div>
+
+        <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[#8BB8E8]/45 bg-[#0C192E]/88 backdrop-blur-md px-3.5 py-2.5 shadow-xl shadow-black/40 absolute bottom-[18%] left-[-1%]">
+          <span className="h-7 w-7 rounded-md bg-[#0EA5E9]/20 border border-[#8BB8E8]/40 flex items-center justify-center text-[#8BB8E8]">
+            <GitMerge className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-[12px] font-semibold text-white leading-tight">
+              Incident Fusion
+            </p>
+            <p className="text-[10px] font-mono text-[#8BB8E8]">
+              Claims ≠ Verified
+            </p>
+          </div>
+        </div>
+
+        <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[#34D399]/40 bg-[#0C192E]/88 backdrop-blur-md px-3.5 py-2.5 shadow-xl shadow-black/40 absolute bottom-[14%] right-[-1%]">
+          <span className="h-7 w-7 rounded-md bg-[#10B981]/20 border border-[#34D399]/40 flex items-center justify-center text-[#6EE7B7]">
+            <ShieldCheck className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-[12px] font-semibold text-white leading-tight">
+              Action &amp; Resources
+            </p>
+            <p className="text-[10px] font-mono text-[#6EE7B7]">
+              112 Verified · India
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Clear simulated signal caption */}
-      <div className="mt-1 flex items-center justify-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.12em] text-slate-400">
+      {/* Mobile compact pill row for the 4 intelligence labels */}
+      <div className="sm:hidden grid grid-cols-2 gap-2 mt-2">
+        {[
+          { label: "Multimodal Inputs", color: "border-[#60A5FA]/40 text-[#93C5FD]" },
+          { label: "Urgency Detected", color: "border-[#E34444]/40 text-[#FCA5A5]" },
+          { label: "Incident Fusion", color: "border-[#8BB8E8]/40 text-[#8BB8E8]" },
+          { label: "Action & Resources", color: "border-[#34D399]/40 text-[#6EE7B7]" },
+        ].map((item) => (
+          <span
+            key={item.label}
+            className={`rounded-md border bg-[#0C192E]/90 px-2.5 py-1.5 text-[10.5px] font-medium text-center ${item.color}`}
+          >
+            {item.label}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-2 flex items-center justify-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.14em] text-slate-400">
         <span className="h-1.5 w-1.5 rounded-full bg-[#E34444] animate-pulse" />
-        <span>Simulated signals · Centered on India</span>
+        <span>Simulated emergency signals · Centered on India</span>
       </div>
     </div>
   );

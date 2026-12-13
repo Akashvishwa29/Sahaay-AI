@@ -60,36 +60,42 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Exact Approved Full-Width Midnight-Navy Hero */}
-        <section className="relative bg-[#0C1627] text-white overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        <section
+          className="relative bg-[#0C1627] text-white overflow-hidden"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 72% 48%, rgba(30,64,175,0.28) 0%, rgba(12,22,39,0.92) 48%, #0C1627 100%)",
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
             {/* Left Copy Column */}
-            <div className="lg:col-span-6 space-y-6 animate-fade-up">
-              <p className="text-[11px] font-mono font-medium uppercase tracking-[0.2em] text-[#8BB8E8]">
+            <div className="lg:col-span-5 space-y-5 animate-fade-up relative z-10">
+              <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.22em] text-[#8BB8E8]">
                 AI FOR HUMANITY
               </p>
 
-              <h1 className="text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[72px] font-medium tracking-[-0.035em] leading-[1.03]">
+              <h1 className="text-[46px] sm:text-[62px] lg:text-[68px] xl:text-[74px] font-bold tracking-[-0.04em] leading-[0.98]">
                 <span className="block text-white">Every signal.</span>
                 <span className="block text-white">Every second.</span>
                 <span className="block text-[#8BB8E8]">Every life.</span>
               </h1>
 
-              <p className="text-base sm:text-[18px] text-slate-300 leading-relaxed max-w-lg font-normal">
+              <p className="text-base sm:text-[18px] text-slate-300 leading-relaxed max-w-lg">
                 From fragmented emergency information to coordinated action.
                 Intelligence built for the moments that matter.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/report"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-6 py-3 text-sm font-semibold text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-red-950/30 transition-all hover:scale-[1.02]"
                 >
                   <span>Report Emergency</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-500/70 bg-transparent hover:bg-white/10 px-6 py-3 text-sm font-medium text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-400/60 bg-white/5 hover:bg-white/12 px-7 py-3.5 text-[15px] font-medium text-white transition-colors"
                 >
                   <span>Explore Platform</span>
                 </Link>
@@ -100,8 +106,8 @@ export default function LandingPage() {
               </p>
             </div>
 
-            {/* Right Animated SVG Globe Column */}
-            <div className="lg:col-span-6 animate-fade-up stagger-2">
+            {/* Right Photorealistic 3D Earth Globe Column */}
+            <div className="lg:col-span-7 animate-fade-up stagger-2">
               <HeroGlobe />
             </div>
           </div>
