@@ -8,7 +8,7 @@ import {
   toSafeErrorPayload,
 } from "@/lib/errors";
 import {
-  MAX_MEDIA_BYTES,
+  MAX_TOTAL_MEDIA_BYTES,
   checkRateLimit,
   estimateBase64Bytes,
   getClientKey,
@@ -59,13 +59,16 @@ export async function POST(req: NextRequest) {
       throw new ValidationError("Invalid report payload.");
     }
 
+    let totalMediaBytes = 0;
     for (const part of parsed.data.mediaParts ?? []) {
       if (!isAllowedMediaMimeType(part.mimeType)) {
         throw new ValidationError(`Unsupported media type: ${part.mimeType}`);
       }
-      if (estimateBase64Bytes(part.data) > MAX_MEDIA_BYTES) {
+      const partBytes = estimateBase64Bytes(part.data);
+      totalMediaBytes += partBytes;
+      if (totalMediaBytes > MAX_TOTAL_MEDIA_BYTES) {
         throw new ValidationError(
-          "Attached media file exceeds the 4 MB limit."
+          "Combined media attachments exceed the 3 MB limit."
         );
       }
     }

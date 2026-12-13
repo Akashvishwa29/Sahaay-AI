@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   MAX_MEDIA_BYTES,
+  MAX_TOTAL_MEDIA_BYTES,
   checkRateLimit,
   detectPromptInjection,
   estimateBase64Bytes,
@@ -37,6 +38,8 @@ test("isAllowedMediaMimeType allows safe image/audio MIME types and rejects othe
 
 test("estimateBase64Bytes calculates decoded byte size accurately", () => {
   assert.equal(estimateBase64Bytes(""), 0);
+  assert.equal(MAX_TOTAL_MEDIA_BYTES, 3 * 1024 * 1024);
+  assert.equal(MAX_MEDIA_BYTES, MAX_TOTAL_MEDIA_BYTES);
   const sample = Buffer.from("hello sahaay ai").toString("base64");
   assert.equal(estimateBase64Bytes(sample), Buffer.byteLength("hello sahaay ai"));
   const oversized = "A".repeat(Math.ceil((MAX_MEDIA_BYTES + 1024) * 4 / 3));

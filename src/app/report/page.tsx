@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { formatTimer } from "@/lib/formatters";
-import { MAX_MEDIA_BYTES } from "@/lib/security";
+import { MAX_TOTAL_MEDIA_BYTES } from "@/lib/security";
 import { generateIncidentId, saveIncident } from "@/lib/store";
 import type {
   AnalysisMode,
@@ -128,19 +128,23 @@ export default function ReportEmergencyPage() {
     if (!files || files.length === 0) return;
     setErrorMsg(null);
     const additions: AttachedMedia[] = [];
+    let runningBytes = mediaList.reduce((sum, item) => sum + item.sizeBytes, 0);
 
     for (const file of Array.from(files)) {
       if (!file.type.startsWith("image/")) {
         setErrorMsg("Please attach a valid image file (JPEG, PNG, or WebP).");
         continue;
       }
-      if (file.size > MAX_MEDIA_BYTES) {
-        setErrorMsg(`"${file.name}" exceeds the 4 MB upload limit.`);
+      if (runningBytes + file.size > MAX_TOTAL_MEDIA_BYTES) {
+        setErrorMsg(
+          `Adding "${file.name}" would exceed the 3 MB combined attachment limit.`
+        );
         continue;
       }
       try {
         const base64Data = await fileToBase64(file);
         const previewUrl = `data:${file.type};base64,${base64Data}`;
+        runningBytes += file.size;
         additions.push({
           id: `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           type,
@@ -204,22 +208,40 @@ export default function ReportEmergencyPage() {
       recorder.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(audioChunksRef.current, { type: mimeType });
-        if (blob.size > 0 && blob.size <= MAX_MEDIA_BYTES) {
-          const base64Data = await fileToBase64(blob);
-          const previewUrl = URL.createObjectURL(blob);
-          setMediaList((prev) => [
+        if (blob.size <= 0) return;
+        const currentTotal = mediaList.reduce(
+          (sum, item) => sum + item.sizeBytes,
+          0
+        );
+        if (currentTotal + blob.size > MAX_TOTAL_MEDIA_BYTES) {
+          setErrorMsg(
+            "Voice recording exceeds the 3 MB combined attachment limit."
+          );
+          return;
+        }
+        const base64Data = await fileToBase64(blob);
+        const previewUrl = URL.createObjectURL(blob);
+        setMediaList((prev) => {
+          const prevBytes = prev.reduce((sum, item) => sum + item.sizeBytes, 0);
+          if (prevBytes + blob.size > MAX_TOTAL_MEDIA_BYTES) {
+            setErrorMsg(
+              "Voice recording exceeds the 3 MB combined attachment limit."
+            );
+            return prev;
+          }
+          return [
             ...prev,
             {
               id: `audio-${Date.now()}`,
-              type: "audio",
+              type: "audio" as const,
               name: `voice-memo-${formatTimer(elapsedRef.current).replace(":", "m")}s.webm`,
               mimeType,
               sizeBytes: blob.size,
               previewUrl,
               base64Data,
             },
-          ]);
-        }
+          ].slice(0, 6);
+        });
       };
 
       // Live Web Audio waveform visualization
@@ -533,7 +555,7 @@ export default function ReportEmergencyPage() {
                     Upload Photo
                   </span>
                   <span className="text-[11px] text-slate-500">
-                    Scene image ≤ 4 MB
+                    Scene image ≤ 3 MB total
                   </span>
                 </button>
 
@@ -558,7 +580,7 @@ export default function ReportEmergencyPage() {
                     Add Screenshot
                   </span>
                   <span className="text-[11px] text-slate-500">
-                    Map pin / chat ≤ 4 MB
+                    Map pin / chat ≤ 3 MB total
                   </span>
                 </button>
 

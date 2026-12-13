@@ -10,7 +10,8 @@ const ALLOWED_MEDIA_MIME_TYPES = new Set([
   "audio/x-m4a",
 ]);
 
-export const MAX_MEDIA_BYTES = 4 * 1024 * 1024; // 4 MB decoded limit per attachment
+export const MAX_TOTAL_MEDIA_BYTES = 3 * 1024 * 1024; // 3 MB combined decoded limit (safe under Vercel 4.5 MB body cap)
+export const MAX_MEDIA_BYTES = MAX_TOTAL_MEDIA_BYTES; // Single attachment cannot exceed combined limit
 
 const INJECTION_PATTERNS: RegExp[] = [
   /ignore\s+(all\s+|any\s+)?(previous|prior|above)\s+instructions?/i,
