@@ -365,7 +365,6 @@ export default function FusionWorkspacePage() {
                       className="cursor-pointer"
                       role="button"
                       tabIndex={0}
-                      aria-label={`${report.id} • ${report.urgency} ${truncatedTitle} ${report.modalities.join(" + ").toUpperCase()} • click to inspect`}
                       aria-pressed={isInspected}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {

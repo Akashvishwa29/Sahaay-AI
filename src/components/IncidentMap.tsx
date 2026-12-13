@@ -31,10 +31,10 @@ export function IncidentMap({
   return (
     <div className="rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col">
       {/* Map top chrome */}
-      <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50/70">
+      <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
         <div className="flex items-center gap-2 min-w-0">
           <Crosshair className="h-4 w-4 text-slate-600 shrink-0" />
-          <h2 className="text-sm font-semibold text-slate-900 truncate">
+          <h2 className="text-sm font-semibold text-slate-900">
             Metro Incident Sector Map
           </h2>
           <span className="hidden sm:inline-flex font-mono text-[10px] px-1.5 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-800">

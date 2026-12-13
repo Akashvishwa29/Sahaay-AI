@@ -274,7 +274,6 @@ export function HeroIntelDiagram() {
                 className="cursor-pointer"
                 role="button"
                 tabIndex={0}
-                aria-label={`${node.label} ${node.time} IST`}
                 aria-pressed={isSelected}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
