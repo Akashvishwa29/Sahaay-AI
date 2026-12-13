@@ -34,7 +34,7 @@ jobs:
       - name: Unit, Security, and Safety Tests with Coverage
         run: node --test --experimental-test-coverage tests/unit-coverage.test.ts tests/security-and-safety.test.ts
 
-      - name: Production Build (Standalone)
+      - name: Production Build
         run: npm run build
 
       - name: Security Audit (High+)

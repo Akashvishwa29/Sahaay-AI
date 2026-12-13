@@ -34,7 +34,7 @@ flowchart LR
     LS[("localStorage\nIncident Persistence")]
   end
 
-  subgraph Server["Next.js API Routes (Standalone Node Server)"]
+  subgraph Server["Next.js API Routes"]
     ST["GET /api/status"]
     AN["POST /api/analyze\nZod Schema Validation"]
     FU["POST /api/fusion\nSemantic Comparison"]
@@ -93,39 +93,23 @@ npm run start
 
 ---
 
-## Deploy to Google Cloud Run
-
-This repository includes a multi-stage production `Dockerfile` configured for Next.js `output: "standalone"` on port `8080`.
-
-```bash
-gcloud run deploy sahaay-ai \
-  --source . \
-  --region asia-south1 \
-  --allow-unauthenticated \
-  --set-env-vars "GEMINI_MODEL=gemini-3.5-flash-lite" \
-  --set-secrets "GEMINI_API_KEY=GEMINI_API_KEY:latest"
-```
-
----
-
 ## Verification Summary (Current Run)
 
 | Check | Status |
 | :--- | :--- |
 | `npm run lint` | Passed (0 errors, 0 warnings) |
 | `npx tsc --noEmit` | Verified during `next build` |
-| `npm run build` (standalone) | Passed |
+| `npm run build` | Passed |
 | Live Gemini `POST /api/analyze` | Verified (`analysisMode: "live_gemini"`, `gemini-3.5-flash-lite`) |
 | Live Gemini `POST /api/fusion` | Verified (`analysisMode: "live_gemini"`, common claims & contradictions) |
 | Hindi / English API analysis | Verified (multilingual selector wired to Gemini prompt) |
 | Browser screenshot QA | **NOT VERIFIED** — Chrome remote debugging not enabled on host |
-| Cloud Run live deployment | **NOT VERIFIED** — `gcloud` CLI not installed / unauthenticated on host |
 
 ---
 
 ## Tech Stack
 
-- **Framework:** Next.js 16.5 (App Router, Turbopack, Standalone output)
+- **Framework:** Next.js 16.5 (App Router, Turbopack)
 - **Language:** TypeScript 5, React 19
 - **Styling:** Tailwind CSS v4 (custom design tokens, zero purple AI gradients)
 - **Validation:** Zod v4

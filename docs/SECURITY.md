@@ -27,6 +27,6 @@
 
 ## Known Security Limitations
 
-- The in-memory rate limiter resets on server restart and is per-instance (Cloud Run autoscaling requires Redis/Cloud Armor for global enforcement).
+- The in-memory rate limiter resets on server restart and is per-instance.
 - Client-side incident storage uses browser `localStorage`, which is unencrypted and local to the device.
 - No user authentication is enabled by design so emergency reporters can reach intake immediately without login friction.

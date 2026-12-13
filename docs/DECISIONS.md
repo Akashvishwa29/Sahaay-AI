@@ -1,9 +1,5 @@
 # Architecture Decision Records (ADRs)
 
-## ADR-001: Next.js Standalone Output + Multi-Stage Dockerfile
-- **Decision:** Configure `output: "standalone"` in `next.config.ts` with a Node 22 Alpine `Dockerfile` listening on `0.0.0.0:8080`.
-- **Why:** Keeps container images small and ready for Google Cloud Run with zero external database dependencies.
-
 ## ADR-002: `gemini-3.5-flash-lite` via `GEMINI_MODEL` Env Var
 - **Decision:** Default to `gemini-3.5-flash-lite`, configurable via `process.env.GEMINI_MODEL`.
 - **Why:** Live API verification confirmed `gemini-2.5-flash` is no longer available for new keys (`HTTP 404`).

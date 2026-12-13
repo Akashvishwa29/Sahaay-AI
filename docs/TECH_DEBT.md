@@ -1,6 +1,6 @@
 # Technical Debt & Honest Limitations
 
-1. **In-memory rate limiting:** Effective for single-instance deployment; multi-region Cloud Run scaling should move rate limiting to Redis or Cloud Armor.
+1. **In-memory rate limiting:** Limits apply per instance. Enforcement across instances requires a shared rate limiter.
 2. **Local persistence (`localStorage`):** Reports created on one device are not shared with other devices or dispatch centers. A production rollout should add Firestore/Postgres with authenticated responder RBAC.
 3. **Simulated baseline coordinates:** Seed incidents on the metro SVG map use relative SVG coordinates explicitly labeled `SIMULATED COORDS`.
 4. **Offline fallback depth:** Rule-based keyword fallback cannot inspect image pixels or transcribe audio without a live `GEMINI_API_KEY`.

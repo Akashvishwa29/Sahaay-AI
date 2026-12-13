@@ -2,7 +2,7 @@
 
 ## System Overview
 
-Sahaay AI uses a clean layered architecture built on Next.js 16 (App Router, standalone output):
+Sahaay AI uses a clean layered architecture built on Next.js 16 (App Router):
 
 - **Presentation Layer (`src/app/`, `src/components/`)**: Editorial landing page, `232px` collapsible command center shell, multimodal intake form with Web Audio waveform, evidence-separated intelligence reports, and interactive Incident Fusion SVG graph.
 - **API Boundary (`src/app/api/`)**: Stateless route handlers applying sliding-window rate limiting, Zod request validation, media MIME/size checks, and centralized sanitized error logging.
