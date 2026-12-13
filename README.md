@@ -6,6 +6,14 @@
 
 Emergency information in India often arrives fragmented across panicked texts, photos, screenshots, and voice notes, making triage slow and error-prone. Sahaay AI transforms multimodal inputs into evidence-separated, dispatcher-ready triage reports in Hindi and English via Google Gemini. It is strictly a structuring and guidance aid and never replaces official emergency dispatch (**112**).
 
+## Submission Overview
+
+- **Chosen Vertical:** **LIFEBridge AI — Turning Real-World Crises into Action** (emergency triage & crisis communication for India).
+- **Approach:** Capture chaotic multimodal evidence (text, photos, screenshots, voice) without login friction, isolate untrusted input inside `<untrusted_report_data>` XML delimiters, analyze via Google Gemini (`gemini-3.5-flash-lite`), and apply deterministic safety guardrails *outside* the prompt.
+- **Logic:** Every report strictly separates **User Claims**, **Observable Evidence**, and **AI Inference**. A post-AI safety layer (`src/lib/safety.ts`) prevents downgrading critical/high life-safety incidents (in English & Hindi), strips hallucinated resource IDs, ensures `er-112` appears for urgent cases, and enforces the disclaimer that Incident Fusion correlation is never independent verification.
+- **Functionality:** Multimodal intake (`/report`) with live Web Audio waveform & playback, evidence-separated Intelligence Reports (`/incidents/[id]`) with checklists, editable 112 scripts, Share/Copy/JSON/Print export, interactive Incident Fusion SVG graph (`/fusion`) with human-confirmed merging, Command Center dashboard (`/dashboard`), Hindi & English UI support, offline/low-connectivity banner, and a friendly 3D navigation robot assistant.
+- **Assumptions:** Baseline demo records and metro map coordinates are explicitly labeled **SIMULATED**. Reports are stored locally in browser `localStorage` (no login required for emergency access). Official emergency numbers (`112`, `100`, `101`, `108`, `1078`, `1091`) are static verified references from `.gov.in`/`.nic.in` portals and do not represent live dispatch or bed availability.
+
 **Live Production URL:** [https://sahaay-ai-tau.vercel.app](https://sahaay-ai-tau.vercel.app)  
 **GitHub Repository:** [https://github.com/Akashvishwa29/Sahaay-AI](https://github.com/Akashvishwa29/Sahaay-AI)
 
