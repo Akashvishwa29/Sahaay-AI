@@ -3,217 +3,165 @@ import Link from "next/link";
 import {
   ArrowRight,
   PhoneCall,
-  UploadCloud,
-  Layers,
-  CheckSquare,
   GitMerge,
-  ShieldCheck,
   ExternalLink,
-  AlertCircle,
   Eye,
   MessageSquareWarning,
   Sparkles,
 } from "lucide-react";
 import { SahaayLogo } from "@/components/SahaayLogo";
-import { HeroIntelDiagram } from "@/components/HeroIntelDiagram";
+import { HeroGlobe } from "@/components/HeroGlobe";
 import { LandingPreview } from "@/components/LandingPreview";
 import { VERIFIED_RESOURCES } from "@/lib/resources";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F7F9] text-[#0F172A]">
-      {/* Sticky Minimal Navigation */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div className="min-h-screen flex flex-col bg-white text-[#142033]">
+      {/* Approved Midnight-Navy Navigation Bar */}
+      <header className="sticky top-0 z-40 bg-[#0C1627]/95 backdrop-blur border-b border-[#1E2D47]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/">
-            <SahaayLogo size={28} />
+          <Link href="/" aria-label="Sahaay.ai Home">
+            <SahaayLogo size={28} variant="light" />
           </Link>
 
           <nav
             aria-label="Landing navigation"
-            className="hidden md:flex items-center gap-6 text-[13.5px] font-medium text-slate-600"
+            className="hidden md:flex items-center gap-8 text-[13.5px] font-medium text-slate-300"
           >
-            <a href="#preview" className="hover:text-slate-900 transition-colors">
-              Live Preview
+            <a href="#platform" className="hover:text-white transition-colors">
+              Platform
             </a>
-            <a href="#workflow" className="hover:text-slate-900 transition-colors">
-              Workflow
+            <a href="#intelligence" className="hover:text-white transition-colors">
+              Intelligence
             </a>
-            <a href="#fusion" className="hover:text-slate-900 transition-colors">
-              Incident Fusion
-            </a>
-            <a href="#safety" className="hover:text-slate-900 transition-colors">
-              Verified Resources
+            <a href="#resources" className="hover:text-white transition-colors">
+              Resources
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <a
               href="tel:112"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-1.5 text-xs font-semibold text-[#B91C1C] hover:bg-[#FEE2E2] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#2C4061] bg-[#132038] px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white hover:bg-[#1B2C4A] transition-colors"
             >
-              <PhoneCall className="h-3.5 w-3.5" />
-              <span>Call 112</span>
+              <PhoneCall className="h-3.5 w-3.5 text-[#E34444]" />
+              <span>112</span>
             </a>
             <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1220] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1E293B] transition-colors"
+              href="/report"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#E34444] hover:bg-[#CC3333] px-4 py-2 text-xs font-semibold text-white transition-colors"
             >
-              <span>Command Center</span>
+              <span>Report Incident</span>
             </Link>
           </div>
         </div>
       </header>
 
       <main className="flex-1">
-        {/* Editorial Asymmetric 45/55 Hero */}
-        <section className="relative bg-white border-b border-slate-200 bg-precision-grid">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div className="lg:col-span-5 space-y-6 animate-fade-up">
-              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.12em] text-slate-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
-                Emergency Intelligence Platform
-              </div>
-
-              <h1 className="text-[40px] sm:text-5xl lg:text-[60px] xl:text-[66px] font-semibold tracking-[-0.038em] leading-[1.02] text-[#0B1220]">
-                From Chaos to Coordinated Action.
-              </h1>
-
-              <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-lg">
-                Sahaay AI transforms fragmented text, scene photos, screenshots,
-                and voice notes into structured, evidence-separated intelligence
-                and dispatcher-ready 112 scripts.
+        {/* Exact Approved Full-Width Midnight-Navy Hero */}
+        <section className="relative bg-[#0C1627] text-white overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-6 space-y-6 animate-fade-up">
+              <p className="text-[11px] font-mono font-medium uppercase tracking-[0.2em] text-[#8BB8E8]">
+                AI FOR HUMANITY
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <h1 className="text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[72px] font-medium tracking-[-0.035em] leading-[1.03]">
+                <span className="block text-white">Every signal.</span>
+                <span className="block text-white">Every second.</span>
+                <span className="block text-[#8BB8E8]">Every life.</span>
+              </h1>
+
+              <p className="text-base sm:text-[18px] text-slate-300 leading-relaxed max-w-lg font-normal">
+                From fragmented emergency information to coordinated action.
+                Intelligence built for the moments that matter.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/report"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-6 py-3 text-sm font-semibold text-white transition-colors"
                 >
-                  <AlertCircle className="h-4 w-4" />
                   <span>Report Emergency</span>
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-900 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-500/70 bg-transparent hover:bg-white/10 px-6 py-3 text-sm font-medium text-white transition-colors"
                 >
-                  <span>Explore Demo</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Explore Platform</span>
                 </Link>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
-                  No fabricated verification
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Layers className="h-4 w-4 text-[#1D4ED8]" />
-                  Claims vs Evidence vs Inference
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 animate-fade-up stagger-2">
-              <HeroIntelDiagram />
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Product Preview */}
-        <section id="preview" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20">
-          <div className="max-w-2xl mb-8">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
-              Product Preview
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
-              Built to prevent panic-driven miscommunication.
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600">
-              Switch between simulated emergency scenarios to see how Sahaay AI
-              separates unverified claims from observable evidence and drafts a
-              calm dispatcher script.
-            </p>
-          </div>
-          <LandingPreview />
-        </section>
-
-        {/* Report / Understand / Act 3-Step Workflow */}
-        <section
-          id="workflow"
-          className="bg-white border-y border-slate-200 py-16 md:py-20"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
-                  Operational Workflow
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
-                  Report. Understand. Act.
-                </h2>
-              </div>
-              <p className="text-sm text-slate-600 max-w-md">
-                Designed for high-stress mobile and desktop operation with clear
-                visual contrast and zero unnecessary friction.
+              <p className="pt-2 text-xs text-slate-400 tracking-wide">
+                Powered by Google Gemini · Hindi &amp; English
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* Right Animated SVG Globe Column */}
+            <div className="lg:col-span-6 animate-fade-up stagger-2">
+              <HeroGlobe />
+            </div>
+          </div>
+        </section>
+
+        {/* Below Hero: Approved White 3-Column Section */}
+        <section id="platform" className="bg-white py-20 md:py-24 border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="max-w-2xl mb-14">
+              <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#E34444] mb-3">
+                FROM CRISIS TO ACTION
+              </p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.025em] leading-[1.1] text-[#142033]">
+                Clarity when it matters most.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-t border-slate-200">
               {[
                 {
-                  step: "01",
-                  title: "Report",
-                  icon: <UploadCloud className="h-5 w-5 text-[#DC2626]" />,
-                  description:
-                    "Submit raw text, photos, screenshots, or record a live voice memo in English or regional languages with optional location.",
-                  link: "/report",
+                  num: "01",
+                  title: "Capture",
+                  body: "Report chaotic incidents using raw text, scene photos, map screenshots, or live voice memos in Hindi and English with optional location.",
+                  href: "/report",
                   cta: "Open Intake",
                 },
                 {
-                  step: "02",
+                  num: "02",
                   title: "Understand",
-                  icon: <Layers className="h-5 w-5 text-[#1D4ED8]" />,
-                  description:
-                    "Gemini structures the chaos into urgency level, missing facts, and three strictly separated panels: Claims, Evidence, and Inference.",
-                  link: "/incidents/INC-2401",
-                  cta: "View Sample Report",
+                  body: "Gemini structures incoming reports into urgency assessments, missing facts, and three separated panels: User Claims, Observable Evidence, and AI Inference.",
+                  href: "/incidents/INC-2401",
+                  cta: "View Intelligence Report",
                 },
                 {
-                  step: "03",
+                  num: "03",
                   title: "Act",
-                  icon: <CheckSquare className="h-5 w-5 text-[#0D9488]" />,
-                  description:
-                    "Follow a prioritized interactive checklist, read an editable 30-second 112 dispatcher script, and export or fuse correlated reports.",
-                  link: "/dashboard",
+                  body: "Execute a prioritized safety checklist, read an editable 30-second 112 call script, export reports, or correlate multiple witness accounts in Incident Fusion.",
+                  href: "/dashboard",
                   cta: "Open Command Center",
                 },
-              ].map((item) => (
+              ].map((step) => (
                 <div
-                  key={item.step}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-6"
+                  key={step.num}
+                  className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <span className="h-10 w-10 rounded-lg border border-slate-200 bg-white flex items-center justify-center">
-                        {item.icon}
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-slate-600">
-                        STEP {item.step}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-900">
-                      {item.title}
+                    <span className="font-mono text-sm font-semibold text-[#E34444] tabular-nums">
+                      {step.num}
+                    </span>
+                    <h3 className="mt-4 text-xl font-medium tracking-tight text-[#142033]">
+                      {step.title}
                     </h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      {item.description}
+                    <p className="mt-3 text-[14.5px] text-slate-600 leading-relaxed">
+                      {step.body}
                     </p>
                   </div>
                   <Link
-                    href={item.link}
-                    className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B1220] hover:text-[#1D4ED8] transition-colors"
+                    href={step.href}
+                    className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#142033] hover:text-[#E34444] transition-colors"
                   >
-                    <span>{item.cta}</span>
+                    <span>{step.cta}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -222,33 +170,49 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Interactive Product Preview */}
+        <section id="intelligence" className="bg-[#F6F7F9] py-20 md:py-24 border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="max-w-2xl mb-10">
+              <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-slate-500 mb-2">
+                LIVE PREVIEW · SIMULATED DATA
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#142033]">
+                Built to prevent panic-driven miscommunication.
+              </h2>
+              <p className="mt-2 text-sm sm:text-[15px] text-slate-600">
+                Switch between simulated emergency scenarios to inspect how
+                Sahaay.ai separates unverified claims from observable evidence
+                and prepares a calm 112 dispatcher script.
+              </p>
+            </div>
+            <LandingPreview />
+          </div>
+        </section>
+
         {/* Incident Fusion Showcase */}
-        <section
-          id="fusion"
-          className="bg-[#0B1220] text-white py-16 md:py-20"
-        >
+        <section className="bg-[#0C1627] text-white py-20 md:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-[#111A2E] px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.14em] text-teal-300">
+              <div className="inline-flex items-center gap-2 rounded-md border border-[#2C4061] bg-[#132038] px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.14em] text-[#8BB8E8]">
                 <GitMerge className="h-3.5 w-3.5" />
-                Signature Capability
+                Incident Fusion
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">
-                Incident Fusion correlates multiple witness reports — without losing contradictions.
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-tight leading-tight">
+                Correlate multiple witness reports without losing contradictions.
               </h2>
               <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-                During real emergencies, bystanders send conflicting floor numbers,
-                causes, and arrival times. Sahaay AI compares multiple reports
-                semantically, preserves every source record, and highlights
-                contradictions for responders.
+                Click any report node to inspect verbatim source evidence.
+                Gemini compares overlapping claims, surfaces location or origin
+                contradictions, and supports human-confirmed merging.
               </p>
-              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200 leading-relaxed">
+              <div className="rounded-lg border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs text-amber-200 leading-relaxed">
                 <strong className="font-semibold">Safety rule:</strong>{" "}
-                Correlation is never treated as independent verification.
+                Correlation is never treated as independent factual verification.
               </div>
               <Link
                 href="/fusion"
-                className="inline-flex items-center gap-2 rounded-lg bg-white text-[#0B1220] hover:bg-slate-100 px-4 py-2.5 text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               >
                 <span>Open Incident Fusion</span>
                 <ArrowRight className="h-4 w-4" />
@@ -256,113 +220,107 @@ export default function LandingPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-xl border border-slate-800 bg-[#111A2E] p-4 sm:p-5">
+              <div className="rounded-xl border border-[#1E2D47] bg-[#111F36] p-4 sm:p-5">
                 <svg
-                  viewBox="0 0 560 280"
+                  viewBox="0 0 560 270"
                   className="w-full h-auto"
                   role="img"
-                  aria-label="Incident Fusion connected node graph showing two bystander reports linking into a Proposed Unified Incident with common claims and contradiction callout."
+                  aria-label="Incident Fusion SVG diagram showing two simulated witness reports connected by dashed lines into a central Proposed Unified Incident node."
                 >
-                  {/* Connections */}
                   <path
-                    d="M 185 78 C 240 78, 240 130, 300 130"
+                    d="M 185 74 C 240 74, 240 128, 300 128"
                     fill="none"
-                    stroke="#0D9488"
-                    strokeWidth="2"
-                    strokeDasharray="6 8"
+                    stroke="#8BB8E8"
+                    strokeWidth="1.8"
+                    strokeDasharray="6 6"
                     className="animate-dash-flow"
                   />
                   <path
-                    d="M 185 202 C 240 202, 240 150, 300 150"
+                    d="M 185 196 C 240 196, 240 144, 300 144"
                     fill="none"
-                    stroke="#D97706"
-                    strokeWidth="2"
-                    strokeDasharray="6 8"
+                    stroke="#E34444"
+                    strokeWidth="1.8"
+                    strokeDasharray="6 6"
                     className="animate-dash-flow"
                   />
 
-                  {/* Report A */}
-                  <g transform="translate(18, 34)">
+                  <g transform="translate(18, 30)">
                     <rect
                       width="168"
                       height="88"
                       rx="8"
-                      fill="#0B1220"
-                      stroke="#334155"
+                      fill="#0C1627"
+                      stroke="#2C4061"
                       strokeWidth="1.2"
                     />
-                    <text x="14" y="24" className="fill-teal-300" style={{ fontSize: "10px", fontFamily: "monospace" }}>
-                      INC-2401 • 09:12
+                    <text x="14" y="24" fill="#8BB8E8" style={{ fontSize: "10px", fontFamily: "monospace" }}>
+                      INC-2401 · 09:12
                     </text>
-                    <text x="14" y="46" className="fill-white" style={{ fontSize: "12px", fontWeight: 600 }}>
+                    <text x="14" y="46" fill="#FFFFFF" style={{ fontSize: "12px", fontWeight: 600 }}>
                       3rd-floor smoke plume
                     </text>
-                    <text x="14" y="64" className="fill-slate-400" style={{ fontSize: "10px" }}>
+                    <text x="14" y="64" fill="#94A3B8" style={{ fontSize: "10px" }}>
                       Above pharmacy, 12th Main
                     </text>
-                    <text x="14" y="78" className="fill-slate-500" style={{ fontSize: "9.5px" }}>
+                    <text x="14" y="78" fill="#64748B" style={{ fontSize: "9.5px" }}>
                       Text + Photo + Voice
                     </text>
                   </g>
 
-                  {/* Report B */}
-                  <g transform="translate(18, 158)">
+                  <g transform="translate(18, 152)">
                     <rect
                       width="168"
                       height="88"
                       rx="8"
-                      fill="#0B1220"
-                      stroke="#334155"
+                      fill="#0C1627"
+                      stroke="#2C4061"
                       strokeWidth="1.2"
                     />
-                    <text x="14" y="24" className="fill-amber-300" style={{ fontSize: "10px", fontFamily: "monospace" }}>
-                      INC-2404 • 09:16
+                    <text x="14" y="24" fill="#F59E0B" style={{ fontSize: "10px", fontFamily: "monospace" }}>
+                      INC-2404 · 09:16
                     </text>
-                    <text x="14" y="46" className="fill-white" style={{ fontSize: "12px", fontWeight: 600 }}>
+                    <text x="14" y="46" fill="#FFFFFF" style={{ fontSize: "12px", fontWeight: 600 }}>
                       Rear AC popping sounds
                     </text>
-                    <text x="14" y="64" className="fill-slate-400" style={{ fontSize: "10px" }}>
+                    <text x="14" y="64" fill="#94A3B8" style={{ fontSize: "10px" }}>
                       East alley behind shop
                     </text>
-                    <text x="14" y="78" className="fill-slate-500" style={{ fontSize: "9.5px" }}>
+                    <text x="14" y="78" fill="#64748B" style={{ fontSize: "9.5px" }}>
                       Secondary witness text
                     </text>
                   </g>
 
-                  {/* Unified Node */}
-                  <g transform="translate(300, 56)">
+                  <g transform="translate(300, 52)">
                     <rect
                       width="242"
                       height="168"
                       rx="10"
-                      fill="#0B1220"
-                      stroke="#475569"
-                      strokeWidth="1.5"
+                      fill="#0C1627"
+                      stroke="#8BB8E8"
+                      strokeOpacity="0.6"
+                      strokeWidth="1.4"
                     />
-                    <rect x="0" y="0" width="242" height="32" rx="10" fill="#1E293B" />
-                    <text x="14" y="20" className="fill-white" style={{ fontSize: "10px", fontFamily: "monospace", fontWeight: 600 }}>
-                      PROPOSED UNIFIED INCIDENT
+                    <rect width="242" height="32" rx="10" fill="#182945" />
+                    <text x="14" y="20" fill="#FFFFFF" style={{ fontSize: "10px", fontFamily: "monospace", fontWeight: 600 }}>
+                      GEMINI FUSION ANALYSIS
                     </text>
-
-                    <text x="14" y="56" className="fill-teal-300" style={{ fontSize: "10px", fontWeight: 600 }}>
+                    <text x="14" y="56" fill="#8BB8E8" style={{ fontSize: "10px", fontWeight: 600 }}>
                       COMMON CLAIMS
                     </text>
-                    <text x="14" y="73" className="fill-slate-300" style={{ fontSize: "10.5px" }}>
+                    <text x="14" y="73" fill="#CBD5E1" style={{ fontSize: "10.5px" }}>
                       • Dark smoke near 12th Main block
                     </text>
-                    <text x="14" y="88" className="fill-slate-300" style={{ fontSize: "10.5px" }}>
+                    <text x="14" y="88" fill="#CBD5E1" style={{ fontSize: "10.5px" }}>
                       • Ground evacuation reported
                     </text>
-
-                    <text x="14" y="114" className="fill-amber-300" style={{ fontSize: "10px", fontWeight: 600 }}>
+                    <text x="14" y="114" fill="#E34444" style={{ fontSize: "10px", fontWeight: 600 }}>
                       CONTRADICTION FLAGGED
                     </text>
-                    <text x="14" y="131" className="fill-slate-300" style={{ fontSize: "10.5px" }}>
-                      • Origin: 3rd-floor window vs rear AC
+                    <text x="14" y="131" fill="#CBD5E1" style={{ fontSize: "10.5px" }}>
+                      • 3rd-floor window vs rear AC unit
                     </text>
-
-                    <text x="14" y="155" className="fill-slate-500" style={{ fontSize: "9px", fontFamily: "monospace" }}>
-                      SOURCE EVIDENCE REMAINS INTACT
+                    <text x="14" y="154" fill="#64748B" style={{ fontSize: "9px", fontFamily: "monospace" }}>
+                      CORRELATION ≠ VERIFICATION
                     </text>
                   </g>
                 </svg>
@@ -371,69 +329,58 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Evidence Separation Principles */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20">
-          <div className="max-w-2xl mb-10">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
-              Epistemic Discipline
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
-              AI must never blur facts with guesses.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-6">
-              <MessageSquareWarning className="h-5 w-5 text-slate-600 mb-3" />
-              <h3 className="text-base font-semibold text-slate-900">User Claims</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Unverified statements attributed directly to the caller or
-                bystander, preserved verbatim so responders know what came from
-                hearsay.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#99F6E4] bg-[#F0FDFA] p-6">
-              <Eye className="h-5 w-5 text-[#0D9488] mb-3" />
-              <h3 className="text-base font-semibold text-[#0F766E]">
-                Observable Evidence
-              </h3>
-              <p className="mt-2 text-sm text-slate-700 leading-relaxed">
-                Only details directly grounded in submitted text, attached
-                images, timestamps, or location pins.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-6">
-              <Sparkles className="h-5 w-5 text-[#1D4ED8] mb-3" />
-              <h3 className="text-base font-semibold text-[#1E40AF]">
-                AI Inference
-              </h3>
-              <p className="mt-2 text-sm text-slate-700 leading-relaxed">
-                Analytical hypotheses and risk patterns explicitly labeled as
-                draft model inference — always deferring to human responders.
-              </p>
+        {/* Evidence Separation Strip */}
+        <section className="bg-white py-16 md:py-20 border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="rounded-lg border border-slate-200 bg-[#F6F7F9] p-6">
+                <MessageSquareWarning className="h-5 w-5 text-slate-600 mb-3" />
+                <h3 className="text-base font-medium text-[#142033]">User Claims</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Unverified statements attributed directly to the reporter,
+                  preserved verbatim.
+                </p>
+              </div>
+              <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-6">
+                <Eye className="h-5 w-5 text-teal-700 mb-3" />
+                <h3 className="text-base font-medium text-[#142033]">
+                  Observable Evidence
+                </h3>
+                <p className="mt-2 text-sm text-slate-700 leading-relaxed">
+                  Details directly grounded in submitted text, attached media,
+                  timestamps, and location pins.
+                </p>
+              </div>
+              <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-6">
+                <Sparkles className="h-5 w-5 text-blue-700 mb-3" />
+                <h3 className="text-base font-medium text-[#142033]">
+                  AI Inference
+                </h3>
+                <p className="mt-2 text-sm text-slate-700 leading-relaxed">
+                  Analytical hypotheses explicitly labeled as draft model
+                  inference — always deferring to humans.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Verified Emergency Resources */}
-        <section
-          id="safety"
-          className="bg-white border-t border-slate-200 py-16 md:py-20"
-        >
+        <section id="resources" className="bg-[#F6F7F9] py-16 md:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2">
-                  Responsible AI &amp; Verified Helplines
+                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#E34444] mb-2">
+                  VERIFIED CONTACTS
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
-                  Official Indian emergency contacts.
+                <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#142033]">
+                  Official Indian emergency helplines.
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 max-w-sm">
-                Sahaay AI is a triage &amp; structuring aid, not a replacement
-                for official emergency dispatch services. In life-threatening
-                situations, call 112 immediately.
+              <p className="text-xs text-slate-600 max-w-sm leading-relaxed">
+                Sahaay.ai does not replace official emergency dispatch. In
+                life-threatening emergencies, call{" "}
+                <strong className="text-[#E34444]">112</strong> immediately.
               </p>
             </div>
 
@@ -441,7 +388,7 @@ export default function LandingPage() {
               {VERIFIED_RESOURCES.map((res) => (
                 <div
                   key={res.id}
-                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 flex flex-col justify-between gap-4"
+                  className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -450,31 +397,31 @@ export default function LandingPage() {
                       </span>
                       <a
                         href={`tel:${res.number}`}
-                        className="font-mono text-lg font-bold text-[#DC2626] hover:text-[#B91C1C] tabular-nums"
+                        className="font-mono text-lg font-bold text-[#E34444] hover:text-[#CC3333] tabular-nums"
                       >
                         {res.number}
                       </a>
                     </div>
-                    <h3 className="mt-2 text-sm font-semibold text-slate-900">
+                    <h3 className="mt-2 text-sm font-semibold text-[#142033]">
                       {res.name}
                     </h3>
                     <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                       {res.description}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-3 border-t border-slate-200/80 text-xs">
+                  <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
                     <a
                       href={res.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 transition-colors"
+                      className="inline-flex items-center gap-1 text-slate-600 hover:text-[#142033] transition-colors"
                     >
                       <span>{res.sourceLabel}</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                     <a
                       href={`tel:${res.number}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#0B1220] hover:text-[#DC2626]"
+                      className="inline-flex items-center gap-1 font-semibold text-[#142033] hover:text-[#E34444]"
                     >
                       <PhoneCall className="h-3 w-3" />
                       <span>Dial</span>
@@ -487,29 +434,29 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* Architectural Footer */}
-      <footer className="bg-[#0B1220] text-slate-400 border-t border-[#1E293B] py-10">
+      {/* Clean Midnight-Navy Footer */}
+      <footer className="bg-[#0C1627] text-slate-400 border-t border-[#1E2D47] py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <SahaayLogo variant="light" size={26} />
             <p className="text-xs text-slate-400 max-w-md">
-              Multimodal emergency intelligence &amp; evidence separation. Built
-              for calm, accountable triage when seconds matter.
+              Multimodal emergency intelligence &amp; evidence separation.
+              Always call 112 in immediate life-safety emergencies.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5 text-xs">
+          <div className="flex flex-wrap items-center gap-6 text-xs">
             <Link href="/dashboard" className="hover:text-white transition-colors">
               Command Center
             </Link>
             <Link href="/report" className="hover:text-white transition-colors">
-              Report Emergency
+              Report Incident
             </Link>
             <Link href="/fusion" className="hover:text-white transition-colors">
               Incident Fusion
             </Link>
             <a
               href="tel:112"
-              className="text-red-400 hover:text-red-300 font-semibold"
+              className="text-[#E34444] hover:text-red-300 font-semibold"
             >
               Emergency: 112
             </a>

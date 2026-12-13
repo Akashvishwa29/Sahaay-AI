@@ -277,7 +277,7 @@ export default function FusionWorkspacePage() {
               type="button"
               onClick={handleRunFusion}
               disabled={isComparing || selectedReports.length < 2}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B1220] hover:bg-[#1E293B] disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0C1627] hover:bg-[#182945] disabled:opacity-60 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
             >
               {isComparing ? (
                 <>
@@ -300,7 +300,7 @@ export default function FusionWorkspacePage() {
         {/* Right 8 columns: Interactive SVG Node Graph & Comparison Output */}
         <section className="lg:col-span-8 space-y-6">
           {/* Connected Node SVG Visualization */}
-          <div className="rounded-xl border border-slate-200 bg-[#0B1220] p-4 sm:p-5 overflow-hidden">
+          <div className="rounded-xl border border-[#1E2D47] bg-[#0C1627] p-4 sm:p-5 overflow-hidden">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.12em] text-slate-300">
                 <GitMerge className="h-4 w-4 text-teal-400" />

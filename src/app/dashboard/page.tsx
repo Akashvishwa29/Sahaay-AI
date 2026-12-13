@@ -6,7 +6,6 @@ import {
   AlertTriangle,
   Clock,
   GitMerge,
-  HelpCircle,
   PhoneCall,
   PlusCircle,
   RotateCcw,
@@ -111,41 +110,32 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      {/* Compact Metrics Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+      {/* Compact Real Metrics Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Stored Incidents</span>
+            <span>Active Incidents</span>
             <Clock className="h-4 w-4 text-slate-400" />
           </div>
-          <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+          <p className="mt-2 text-2xl font-semibold tracking-tight text-[#142033] tabular-nums">
             {loaded ? stats.total : "—"}
           </p>
         </div>
-        <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4">
+        <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-4">
           <div className="flex items-center justify-between text-xs text-[#991B1B]">
-            <span>Critical Priority</span>
-            <AlertTriangle className="h-4 w-4 text-[#DC2626]" />
+            <span>Critical Alerts</span>
+            <AlertTriangle className="h-4 w-4 text-[#E34444]" />
           </div>
-          <p className="mt-2 text-2xl font-semibold tracking-tight text-[#B91C1C] tabular-nums">
+          <p className="mt-2 text-2xl font-semibold tracking-tight text-[#E34444] tabular-nums">
             {loaded ? stats.critical : "—"}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Open Info Gaps</span>
-            <HelpCircle className="h-4 w-4 text-[#D97706]" />
-          </div>
-          <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
-            {loaded ? stats.missingTotal : "—"}
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Fused Incidents</span>
+            <span>Linked Reports</span>
             <GitMerge className="h-4 w-4 text-[#0D9488]" />
           </div>
-          <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+          <p className="mt-2 text-2xl font-semibold tracking-tight text-[#142033] tabular-nums">
             {loaded ? stats.fused : "—"}
           </p>
         </div>
@@ -397,10 +387,10 @@ export default function DashboardPage() {
           <div className="p-4 border-t border-slate-200 bg-slate-50/70">
             <Link
               href="/report"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] px-4 py-2.5 text-sm font-semibold text-white transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] px-4 py-2.5 text-sm font-semibold text-white transition-colors"
             >
               <PlusCircle className="h-4 w-4" />
-              <span>Report New Emergency</span>
+              <span>New Incident</span>
             </Link>
           </div>
         </div>

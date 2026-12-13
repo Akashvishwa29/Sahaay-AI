@@ -78,16 +78,16 @@ export function AppShell({
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-[#F6F7F9] text-[#0F172A]">
-      {/* Desktop Collapsible Navy Sidebar */}
+    <div className="min-h-screen flex bg-[#F6F7F9] text-[#142033]">
+      {/* Desktop Collapsible Midnight-Navy Sidebar (232px) */}
       <aside
         aria-label="Workspace sidebar"
-        className={`no-print hidden md:flex flex-col shrink-0 bg-[#0B1220] text-slate-200 border-r border-[#1E293B] transition-[width] duration-200 ease-out sticky top-0 h-screen ${
+        className={`no-print hidden md:flex flex-col shrink-0 bg-[#0C1627] text-slate-200 border-r border-[#1E2D47] transition-[width] duration-200 ease-out sticky top-0 h-screen ${
           collapsed ? "w-[72px]" : "w-[232px]"
         }`}
       >
         {/* Brand row */}
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[#1E293B]">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-[#1E2D47]">
           <Link href="/" className="overflow-hidden" aria-label={collapsed ? "Sahaay AI Home" : undefined}>
             <SahaayLogo
               variant="light"
@@ -177,10 +177,10 @@ export function AppShell({
         </nav>
 
         {/* Always-accessible Call 112 footer */}
-        <div className="p-3 border-t border-[#1E293B]">
+        <div className="p-3 border-t border-[#1E2D47]">
           <a
             href="tel:112"
-            className={`flex items-center justify-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold text-xs transition-colors ${
+            className={`flex items-center justify-center gap-2 rounded-lg bg-[#E34444] hover:bg-[#CC3333] text-white font-semibold text-xs transition-colors ${
               collapsed ? "h-10 w-10 mx-auto" : "py-2.5 px-3"
             }`}
             aria-label={collapsed ? "Call 112 Emergency" : undefined}
@@ -241,10 +241,10 @@ export function AppShell({
             </a>
             <Link
               href="/report"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-[#0B1220] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1E293B] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-[#E34444] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#CC3333] transition-colors"
             >
               <PlusCircle className="h-3.5 w-3.5" />
-              <span>Report Emergency</span>
+              <span>New Incident</span>
             </Link>
           </div>
         </header>

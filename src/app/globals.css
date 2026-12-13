@@ -2,22 +2,24 @@
 
 :root {
   --background: #f6f7f9;
-  --foreground: #0f172a;
+  --foreground: #142033;
   --surface: #ffffff;
   --surface-muted: #f1f5f9;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
 
-  --navy: #0b1220;
-  --navy-elevated: #111a2e;
-  --navy-border: #1e293b;
+  --navy: #0c1627;
+  --navy-elevated: #132038;
+  --navy-border: #1e2d47;
 
-  --emergency: #dc2626;
-  --emergency-hover: #b91c1c;
+  --emergency: #e34444;
+  --emergency-hover: #cc3333;
   --emergency-soft: #fef2f2;
   --emergency-border: #fecaca;
 
-  --amber: #d97706;
+  --intel-blue: #8bb8e8;
+
+  --amber: #f59e0b;
   --amber-soft: #fffbeb;
   --amber-border: #fde68a;
 

@@ -104,7 +104,7 @@ export function LandingPreview() {
   return (
     <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#0B1220] text-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#0C1627] text-white">
         <div className="flex items-center gap-2.5">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
             Simulated Demo Data

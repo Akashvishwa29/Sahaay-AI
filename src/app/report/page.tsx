@@ -750,17 +750,17 @@ export default function ReportEmergencyPage() {
             <button
               type="submit"
               disabled={isAnalyzing}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B1220] hover:bg-[#1E293B] disabled:opacity-70 px-6 py-3 text-sm font-semibold text-white transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0C1627] hover:bg-[#182945] disabled:opacity-70 px-6 py-3 text-sm font-semibold text-white transition-colors cursor-pointer"
             >
               {isAnalyzing ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Analyzing Emergency…</span>
+                  <span>Analyzing Incident…</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="h-4 w-4" />
-                  <span>Analyze Emergency</span>
+                  <span>Analyze Incident</span>
                 </>
               )}
             </button>
