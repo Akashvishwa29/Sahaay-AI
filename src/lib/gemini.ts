@@ -4,7 +4,11 @@ import {
   safeLogError,
   sanitizeUntrustedText,
 } from "./security.ts";
-import { enforceAnalyzeSafety, enforceFusionSafety } from "./safety.ts";
+import {
+  enforceAnalyzeSafety,
+  enforceFusionSafety,
+  getHighestUrgency,
+} from "./safety.ts";
 import { buildAnalyzePrompt, buildFusionPrompt } from "./prompts.ts";
 import {
   AnalyzeOutputSchema,
@@ -16,7 +20,7 @@ import {
   buildDeterministicAnalysis,
   buildDeterministicFusion,
 } from "./fallback.ts";
-import type { AnalysisMode, FusionAnalysis, UrgencyLevel } from "./types.ts";
+import type { AnalysisMode, FusionAnalysis } from "./types.ts";
 
 export {
   AnalyzeOutputSchema,
@@ -56,7 +60,7 @@ async function callGeminiJson(
   }
 
   const model = getGeminiModel();
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   let lastError: Error | null = null;
 
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -66,7 +70,10 @@ async function callGeminiJson(
     try {
       res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         body: JSON.stringify({
           contents: [{ role: "user", parts }],
           generationConfig: {
@@ -186,15 +193,7 @@ export async function analyzeEmergency(
 export async function compareReportsForFusion(
   reports: FusionReportSummary[]
 ): Promise<FusionAnalysis> {
-  const highestUrgency: UrgencyLevel = reports.some(
-    (r) => r.urgency === "CRITICAL"
-  )
-    ? "CRITICAL"
-    : reports.some((r) => r.urgency === "HIGH")
-    ? "HIGH"
-    : reports.some((r) => r.urgency === "MODERATE")
-    ? "MODERATE"
-    : "LOW";
+  const highestUrgency = getHighestUrgency(reports.map((r) => r.urgency));
 
   const sanitizedReports = reports.map((r) => ({
     ...r,

@@ -1,9 +1,6 @@
 import type { z } from "zod";
-import type {
-  AnalysisMode,
-  FusionAnalysis,
-  UrgencyLevel,
-} from "./types.ts";
+import type { AnalysisMode, FusionAnalysis, UrgencyLevel } from "./types.ts";
+import { getHighestUrgency } from "./safety.ts";
 import type {
   AnalyzeOutputSchema,
   AnalyzeRequestPayload,
@@ -204,15 +201,7 @@ export function buildDeterministicAnalysis(
 export function buildDeterministicFusion(
   reports: FusionReportSummary[]
 ): FusionAnalysis {
-  const highestUrgency: UrgencyLevel = reports.some(
-    (r) => r.urgency === "CRITICAL"
-  )
-    ? "CRITICAL"
-    : reports.some((r) => r.urgency === "HIGH")
-    ? "HIGH"
-    : reports.some((r) => r.urgency === "MODERATE")
-    ? "MODERATE"
-    : "LOW";
+  const highestUrgency = getHighestUrgency(reports.map((r) => r.urgency));
 
   const categories = Array.from(new Set(reports.map((r) => r.category)));
   const locations = Array.from(new Set(reports.map((r) => r.locationLabel)));

@@ -28,6 +28,7 @@ import {
   ShieldCheck,
   ChevronDown,
   ChevronUp,
+  Share2,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ModalityChip, UrgencyBadge } from "@/components/UrgencyBadge";
@@ -204,7 +205,7 @@ function IncidentReportContent() {
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 rounded bg-black/20 border border-white/20">
                   {incident.analysisMode === "live_gemini"
-                    ? "LIVE GEMINI 3.5 FLASH-LITE"
+                    ? "LIVE GEMINI ANALYSIS"
                     : "SIMULATED FALLBACK"}
                 </span>
                 {incident.isSimulatedData && (
@@ -384,7 +385,14 @@ function IncidentReportContent() {
                   {completedCount} of {totalActions} steps completed ({actionPct}%)
                 </p>
               </div>
-              <div className="w-28 h-2 rounded-full bg-slate-200 overflow-hidden shrink-0">
+              <div
+                role="progressbar"
+                aria-valuenow={actionPct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Action checklist progress"
+                className="w-28 h-2 rounded-full bg-slate-200 overflow-hidden shrink-0"
+              >
                 <div
                   className="h-full bg-[#0D9488] transition-all duration-300"
                   style={{ width: `${actionPct}%` }}
@@ -397,6 +405,8 @@ function IncidentReportContent() {
                 <li key={action.id}>
                   <button
                     type="button"
+                    role="checkbox"
+                    aria-checked={action.completed}
                     onClick={() =>
                       handleToggleAction(action.id, !action.completed)
                     }
@@ -678,9 +688,35 @@ function IncidentReportContent() {
         </section>
       </div>
 
+      {/* Screen-reader clipboard status announcement */}
+      <p role="status" aria-live="polite" className="sr-only">
+        {copiedKey ? "Copied to clipboard" : ""}
+      </p>
+
       {/* Sticky Export Toolbar */}
       <div className="no-print fixed bottom-16 md:bottom-5 inset-x-4 md:left-0 md:right-0 z-30 flex justify-center pointer-events-none">
         <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white/95 backdrop-blur px-3 py-2 shadow-lg">
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                if (typeof navigator !== "undefined" && navigator.share) {
+                  await navigator.share({
+                    title: incident.title,
+                    text: summaryExportText,
+                  });
+                } else {
+                  await handleCopy(summaryExportText, "share");
+                }
+              } catch {
+                // Ignore cancelled share sheets
+              }
+            }}
+            className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            <Share2 className="h-3.5 w-3.5" />
+            <span>Share</span>
+          </button>
           <button
             type="button"
             onClick={() => handleCopy(summaryExportText, "summary")}

@@ -10,6 +10,15 @@ const URGENCY_RANK: Record<UrgencyLevel, number> = {
   CRITICAL: 4,
 };
 
+/** Returns the highest urgency level from a list, defaulting to LOW if empty. */
+export function getHighestUrgency(levels: UrgencyLevel[]): UrgencyLevel {
+  return levels.reduce<UrgencyLevel>(
+    (highest, level) =>
+      URGENCY_RANK[level] > URGENCY_RANK[highest] ? level : highest,
+    "LOW"
+  );
+}
+
 const CRITICAL_LIFE_SAFETY_RE =
   /(unconscious|not breathing|stopped breathing|cardiac|chest pain|chest pressure|heart attack|severe bleeding|heavy bleeding|trapped|gas leak|lpg leak|fire spreading|open flames|seizure|stroke|drowning|electrocution|बेहोश|सांस नहीं|सीने में दर्द|हार्ट अटैक|गैस लीक|फंस|आग फैल|खून बह रहा)/i;
 

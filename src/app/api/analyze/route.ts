@@ -77,13 +77,15 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await analyzeEmergency(parsed.data);
-    return NextResponse.json(result);
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (err) {
     safeLogError("api.analyze", err);
     const safe = toSafeErrorPayload(err);
     return NextResponse.json(safe.body, {
       status: safe.status,
-      headers: safe.headers,
+      headers: { ...safe.headers, "Cache-Control": "no-store" },
     });
   }
 }

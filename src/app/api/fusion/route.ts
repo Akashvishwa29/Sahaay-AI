@@ -58,13 +58,15 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await compareReportsForFusion(parsed.data.reports);
-    return NextResponse.json(result);
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (err) {
     safeLogError("api.fusion", err);
     const safe = toSafeErrorPayload(err);
     return NextResponse.json(safe.body, {
       status: safe.status,
-      headers: safe.headers,
+      headers: { ...safe.headers, "Cache-Control": "no-store" },
     });
   }
 }

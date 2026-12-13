@@ -18,6 +18,8 @@ import {
   Crosshair,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { formatTimer } from "@/lib/formatters";
+import { MAX_MEDIA_BYTES } from "@/lib/security";
 import { generateIncidentId, saveIncident } from "@/lib/store";
 import type {
   AnalysisMode,
@@ -62,17 +64,13 @@ const QUICK_SCENARIOS = [
     text: "An elderly commuter collapsed on the platform staircase at Indiranagar metro station. Breathing looks shallow and bystanders are fanning him. Station staff have been called.",
     location: "Indiranagar Metro Station, Gate B",
   },
+  {
+    label: "रसोई में गैस लीक",
+    language: "Hindi (हिन्दी)",
+    text: "रसोई से तेज़ LPG गैस की गंध आ रही है, सब लोग बाहर निकल गए हैं। रेगुलेटर के पास सीटी जैसी आवाज़ सुनाई दे रही है।",
+    location: "Koramangala 4th Block, Building 12",
+  },
 ];
-
-const MAX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB
-
-function formatTimer(seconds: number): string {
-  const m = Math.floor(seconds / 60)
-    .toString()
-    .padStart(2, "0");
-  const s = (seconds % 60).toString().padStart(2, "0");
-  return `${m}:${s}`;
-}
 
 export default function ReportEmergencyPage() {
   const router = useRouter();
@@ -92,6 +90,7 @@ export default function ReportEmergencyPage() {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const timerRef = useRef<number | null>(null);
+  const elapsedRef = useRef(0);
   const rafRef = useRef<number | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
 
@@ -135,7 +134,7 @@ export default function ReportEmergencyPage() {
         setErrorMsg("Please attach a valid image file (JPEG, PNG, or WebP).");
         continue;
       }
-      if (file.size > MAX_FILE_BYTES) {
+      if (file.size > MAX_MEDIA_BYTES) {
         setErrorMsg(`"${file.name}" exceeds the 4 MB upload limit.`);
         continue;
       }
@@ -205,7 +204,7 @@ export default function ReportEmergencyPage() {
       recorder.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(audioChunksRef.current, { type: mimeType });
-        if (blob.size > 0 && blob.size <= MAX_FILE_BYTES) {
+        if (blob.size > 0 && blob.size <= MAX_MEDIA_BYTES) {
           const base64Data = await fileToBase64(blob);
           const previewUrl = URL.createObjectURL(blob);
           setMediaList((prev) => [
@@ -213,7 +212,7 @@ export default function ReportEmergencyPage() {
             {
               id: `audio-${Date.now()}`,
               type: "audio",
-              name: `voice-memo-${formatTimer(recordSeconds).replace(":", "m")}s.webm`,
+              name: `voice-memo-${formatTimer(elapsedRef.current).replace(":", "m")}s.webm`,
               mimeType,
               sizeBytes: blob.size,
               previewUrl,
@@ -252,6 +251,7 @@ export default function ReportEmergencyPage() {
       }
 
       recorder.start();
+      elapsedRef.current = 0;
       setRecordSeconds(0);
       setIsRecording(true);
       timerRef.current = window.setInterval(() => {
@@ -260,7 +260,9 @@ export default function ReportEmergencyPage() {
             stopRecording();
             return s;
           }
-          return s + 1;
+          const next = s + 1;
+          elapsedRef.current = next;
+          return next;
         });
       }, 1000);
     } catch {
@@ -491,6 +493,9 @@ export default function ReportEmergencyPage() {
                     onClick={() => {
                       setDescription(s.text);
                       setLocationLabel(s.location);
+                      if ("language" in s && s.language) {
+                        setLanguage(s.language);
+                      }
                       setErrorMsg(null);
                     }}
                     className="rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors cursor-pointer"
@@ -561,6 +566,7 @@ export default function ReportEmergencyPage() {
                 <button
                   type="button"
                   onClick={isRecording ? stopRecording : startRecording}
+                  aria-pressed={isRecording}
                   className={`flex flex-col items-center justify-center gap-2 rounded-lg border px-4 py-5 text-center transition-colors cursor-pointer ${
                     isRecording
                       ? "border-[#DC2626] bg-[#FEF2F2] text-[#B91C1C]"
@@ -770,7 +776,11 @@ export default function ReportEmergencyPage() {
         {/* Right Side Safety & Live Processing Guide */}
         <aside aria-label="Reporting guidance" className="lg:col-span-4 space-y-4">
           {isAnalyzing && (
-            <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-5 space-y-3">
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-5 space-y-3"
+            >
               <div className="flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin text-[#1D4ED8] shrink-0" />
                 <h2 className="text-xs font-mono font-semibold uppercase tracking-[0.12em] text-[#1E40AF]">

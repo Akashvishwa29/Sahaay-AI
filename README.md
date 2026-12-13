@@ -2,6 +2,10 @@
 
 **Emergency Intelligence & Multimodal Triage Platform**
 
+## Problem Statement
+
+Emergency information in India often arrives fragmented across panicked texts, photos, screenshots, and voice notes, making triage slow and error-prone. Sahaay AI transforms multimodal inputs into evidence-separated, dispatcher-ready triage reports in Hindi and English via Google Gemini. It is strictly a structuring and guidance aid and never replaces official emergency dispatch (**112**).
+
 **Live Production URL:** [https://sahaay-ai-tau.vercel.app](https://sahaay-ai-tau.vercel.app)  
 **GitHub Repository:** [https://github.com/Akashvishwa29/Sahaay-AI](https://github.com/Akashvishwa29/Sahaay-AI)
 
