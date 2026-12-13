@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sahaay AI
 
-## Getting Started
+**Emergency Intelligence & Multimodal Triage Platform**
 
-First, run the development server:
+Sahaay AI transforms fragmented emergency inputs — text descriptions, scene photos, map/chat screenshots, and voice memos — into structured, evidence-separated intelligence reports, prioritized action checklists, and dispatcher-ready `112` call scripts.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+> **Safety Notice:** Sahaay AI is a triage and structuring aid, not an official emergency dispatch service. In life-threatening situations in India, call **112** immediately. Correlation between reports is never treated as independent factual verification.
+
+---
+
+## Core Features
+
+- **Editorial Landing Page (`/`)** — Asymmetric 45/55 hero with an interactive dark-navy **Geospatial Signal Fusion** radar (clickable simulated nodes), interactive 3-scenario preview, Report → Understand → Act workflow, Incident Fusion showcase, and verified Indian emergency contacts (`112`, `108`, `101`, `100`, `1078`, `1091`).
+- **Command Center Dashboard (`/dashboard`)** — Collapsible `232px` navy sidebar, asymmetric 12-column workspace, interactive SVG metro incident map with urgency rings and correlation vectors, real computed urgency distribution, filterable incident timeline with expandable details, and verified resource quick-dial cards.
+- **Multimodal Emergency Intake (`/report`)** — Large description field with quick sample chips, validated photo & screenshot uploads (≤ 4 MB with previews), live `MediaRecorder` voice recording with Web Audio API animated waveform, timer, and `<audio>` playback, optional GPS/location input, multilingual selector (English, Hindi, Tamil, Telugu, Bengali, Marathi), and truthful active-modality processing status.
+- **Evidence-Separated Intelligence Report (`/incidents/[id]`)** — Prominent urgency banner, summary, three distinct epistemic panels (**User Claims**, **Observable Evidence**, **AI Inference**), persistent interactive action checklist, expandable **Flagged Contradictions** and **Missing Information** accordions, evidence preview, editable `112` dispatcher call script, verified resource links, and sticky export toolbar (Copy Summary, Export JSON, Print/PDF).
+- **Signature Incident Fusion (`/fusion`)** — Interactive SVG connected-node intelligence graph linking 2–4 source reports to a central Gemini node. Click any node to inspect verbatim original evidence, run real Gemini semantic comparison to surface **Common Claims**, **Contradictions**, and **Missing Info**, and confirm a merge that preserves all original report IDs and evidence.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Client["Next.js App Router (Client)"]
+    LP["/ Landing Page\nInteractive Radar & Preview"]
+    DB["/dashboard\nMap, Timeline & Stats"]
+    RP["/report\nText, Photo, Screen, Audio"]
+    IR["/incidents/[id]\nEvidence-Separated Report"]
+    FS["/fusion\nInteractive SVG Node Graph"]
+    LS[("localStorage\nIncident Persistence")]
+  end
+
+  subgraph Server["Next.js API Routes (Standalone Node Server)"]
+    ST["GET /api/status"]
+    AN["POST /api/analyze\nZod Schema Validation"]
+    FU["POST /api/fusion\nSemantic Comparison"]
+  end
+
+  subgraph AI["Google Gemini API"]
+    GM["gemini-3.5-flash-lite\n(via GEMINI_MODEL)"]
+  end
+
+  RP --> AN
+  FS --> FU
+  DB --> ST
+  AN --> GM
+  FU --> GM
+  AN -.->|Fallback if no key| FB["Clearly-labeled\nDeterministic Draft"]
+  FU -.->|Fallback if no key| FB
+  RP --> LS
+  IR --> LS
+  DB --> LS
+  FS --> LS
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and configure:
 
-## Learn More
+| Variable | Required | Description |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | For live AI | Server-side Google Gemini API key (never exposed to browser) |
+| `GEMINI_MODEL` | Optional | Defaults to `gemini-3.5-flash-lite` |
 
-To learn more about Next.js, take a look at the following resources:
+If `GEMINI_API_KEY` is omitted, Sahaay AI remains functional using a clearly labeled `SIMULATED FALLBACK` deterministic engine.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Local Development
 
-## Deploy on Vercel
+```bash
+npm install
+cp .env.example .env.local
+# Edit .env.local with your GEMINI_API_KEY
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Production Build & Checks
+
+```bash
+npm run lint
+npm run build
+npm run start
+```
+
+---
+
+## Deploy to Google Cloud Run
+
+This repository includes a multi-stage production `Dockerfile` configured for Next.js `output: "standalone"` on port `8080`.
+
+```bash
+gcloud run deploy sahaay-ai \
+  --source . \
+  --region asia-south1 \
+  --allow-unauthenticated \
+  --set-env-vars "GEMINI_MODEL=gemini-3.5-flash-lite" \
+  --set-secrets "GEMINI_API_KEY=GEMINI_API_KEY:latest"
+```
+
+---
+
+## Verification Summary (Current Run)
+
+| Check | Status |
+| :--- | :--- |
+| `npm run lint` | Passed (0 errors, 0 warnings) |
+| `npx tsc --noEmit` | Verified during `next build` |
+| `npm run build` (standalone) | Passed |
+| Live Gemini `POST /api/analyze` | Verified (`analysisMode: "live_gemini"`, `gemini-3.5-flash-lite`) |
+| Live Gemini `POST /api/fusion` | Verified (`analysisMode: "live_gemini"`, common claims & contradictions) |
+| Hindi / English API analysis | Verified (multilingual selector wired to Gemini prompt) |
+| Browser screenshot QA | **NOT VERIFIED** — Chrome remote debugging not enabled on host |
+| Cloud Run live deployment | **NOT VERIFIED** — `gcloud` CLI not installed / unauthenticated on host |
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16.5 (App Router, Turbopack, Standalone output)
+- **Language:** TypeScript 5, React 19
+- **Styling:** Tailwind CSS v4 (custom design tokens, zero purple AI gradients)
+- **Validation:** Zod v4
+- **Icons:** Lucide React
+- **AI:** Google Gemini (`gemini-3.5-flash-lite`) via REST `generateContent`
+- **Audio:** Native `MediaRecorder` + Web Audio API waveform visualization
+
+---
+
+## License
+
+Built for emergency response prototyping and hackathon evaluation. Original incident records stored in demo mode are explicitly labeled simulated data.
